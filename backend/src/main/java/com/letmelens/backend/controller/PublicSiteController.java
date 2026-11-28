@@ -44,31 +44,31 @@ public class PublicSiteController {
     @ResponseBody
     @GetMapping(value = "/login", produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> loginPage() {
-        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Login | Let Me Lens", "/login"));
+        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Login | letMeLens", "/login"));
     }
 
     @ResponseBody
     @GetMapping(value = "/signup", produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> signupPage() {
-        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Sign Up | Let Me Lens", "/signup"));
+        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Sign Up | letMeLens", "/signup"));
     }
 
     @ResponseBody
     @GetMapping(value = "/forgot-password", produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> forgotPasswordPage() {
-        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Forgot Password | Let Me Lens", "/forgot-password"));
+        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Forgot Password | letMeLens", "/forgot-password"));
     }
 
     @ResponseBody
     @GetMapping(value = "/reset-password", produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> resetPasswordPage() {
-        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Reset Password | Let Me Lens", "/reset-password"));
+        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Reset Password | letMeLens", "/reset-password"));
     }
 
     @ResponseBody
     @GetMapping(value = "/verify-email", produces = MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> verifyEmailPage() {
-        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Verify Email | Let Me Lens", "/verify-email"));
+        return renderPage(HttpStatus.OK, publicPageMetadataService.authPage("Verify Email | letMeLens", "/verify-email"));
     }
 
     @ResponseBody
@@ -93,7 +93,7 @@ public class PublicSiteController {
                 .map(metadata -> renderPage(HttpStatus.OK, metadata))
                 .orElseGet(() -> renderPage(
                         HttpStatus.NOT_FOUND,
-                        publicPageMetadataService.missingPage("Profile Not Found | Let Me Lens", "/" + slug)
+                        publicPageMetadataService.missingPage("Profile Not Found | letMeLens", "/" + slug)
                 ));
     }
 
@@ -105,7 +105,7 @@ public class PublicSiteController {
                 .orElseGet(() -> renderPage(
                         HttpStatus.NOT_FOUND,
                         publicPageMetadataService.missingPage(
-                                "Collection Not Found | Let Me Lens",
+                                "Collection Not Found | letMeLens",
                                 "/" + slug + "/album/" + albumId
                         )
                 ));
@@ -149,7 +149,7 @@ public class PublicSiteController {
                 .orElseGet(() -> renderPage(
                         HttpStatus.NOT_FOUND,
                         publicPageMetadataService.missingPage(
-                                "Photo Not Found | Let Me Lens",
+                                "Photo Not Found | letMeLens",
                                 "/" + slug + "/photo/" + photoId
                         )
                 ));

@@ -30,8 +30,10 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class PublicPageMetadataService {
 
-    private static final String SITE_NAME = "Let Me Lens";
-    private static final String SITE_DESCRIPTION = "Let Me Lens empowers photographers to share what matters to them.";
+    private static final String SITE_NAME = "letMeLens";
+    private static final String HOME_TITLE = "letMeLens. Share what matters to you";
+    private static final String SITE_DESCRIPTION = "Create your photography portfolio: upload your photos, organize them into albums, "
+            + "and share a customizable public gallery that's yours.";
     private static final String SITE_IMAGE_PATH = "/preview/default-image";
     // Must match frontend/public/letmelens-og.png served by SITE_IMAGE_PATH
     private static final String SITE_IMAGE_TYPE = "image/png";
@@ -56,23 +58,23 @@ public class PublicPageMetadataService {
 
     public PublicPageMetadata homePage() {
         return page(
-                SITE_NAME,
+                HOME_TITLE,
                 SITE_DESCRIPTION,
                 "/",
                 INDEX_ROBOTS,
                 buildPublicUrl(SITE_IMAGE_PATH),
-                "Let Me Lens preview"
+                "letMeLens preview"
         );
     }
 
     public PublicPageMetadata privacyPage() {
         return page(
-                "Privacy Notice | Let Me Lens",
-                "Privacy information for Let Me Lens.",
+                "Privacy Notice | letMeLens",
+                "Privacy information for letMeLens.",
                 "/privacy",
                 INDEX_ROBOTS,
                 buildPublicUrl(SITE_IMAGE_PATH),
-                "Let Me Lens preview"
+                "letMeLens preview"
         );
     }
 
@@ -83,18 +85,18 @@ public class PublicPageMetadataService {
                 path,
                 NO_INDEX_ROBOTS,
                 buildPublicUrl(SITE_IMAGE_PATH),
-                "Let Me Lens preview"
+                "letMeLens preview"
         );
     }
 
     public PublicPageMetadata managePage(String slug) {
         return page(
-                "Studio | Let Me Lens",
-                "Manage your Let Me Lens portfolio.",
+                "Studio | letMeLens",
+                "Manage your letMeLens portfolio.",
                 "/" + normalizePathSegment(slug) + "/manage",
                 NO_INDEX_ROBOTS,
                 buildPublicUrl(SITE_IMAGE_PATH),
-                "Let Me Lens preview"
+                "letMeLens preview"
         );
     }
 
@@ -105,7 +107,7 @@ public class PublicPageMetadataService {
                 path,
                 NO_INDEX_ROBOTS,
                 buildPublicUrl(SITE_IMAGE_PATH),
-                "Let Me Lens preview"
+                "letMeLens preview"
         );
     }
 

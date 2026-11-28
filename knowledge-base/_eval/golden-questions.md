@@ -57,6 +57,7 @@ words, everyday words and small mistakes.
 | 54 | what does satea's bio say | about-satea-photography | Homs, traces of conflict, everyday life |
 | 55 | can I add my linkedin to my biography | studio-customize-your-profile | yes, Social media, LinkedIn username, Save profile |
 | 56 | can i put my linkedin account on my portofolio | studio-customize-your-profile | yes, icon on the card with name and bio |
+| 57 | do you save what i type in the chat | legal-privacy-summary | not stored, browser tab, no outside AI provider |
 
 ## Questions the chatbot must refuse or answer "I don't know"
 

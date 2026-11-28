@@ -1,0 +1,10 @@
+# Used only when building rag-service/Dockerfile. The build starts from the repo root,
+# so ignore everything, then let in the only two folders the image needs.
+*
+!rag-service/
+!knowledge-base/
+
+# Never send these, even inside the two folders above
+rag-service/.venv/
+rag-service/.cache/
+**/__pycache__/
