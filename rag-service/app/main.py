@@ -3,14 +3,16 @@ import json
 import os
 import time
 from pathlib import Path
+from typing import Literal
 
 import frontmatter
 from fastapi import FastAPI, HTTPException
-from ollama import ResponseError
-from pydantic import BaseModel, Field
+from fastapi.responses import StreamingResponse
 from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_ollama import ChatOllama, OllamaEmbeddings
 from langchain_text_splitters import MarkdownHeaderTextSplitter
+from ollama import ResponseError
+from pydantic import BaseModel, Field
 
 # --- Settings: environment variables, with defaults that work on your PC ---
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
@@ -18,19 +20,19 @@ KB_DIR = Path(os.getenv("KB_DIR", Path(__file__).resolve().parents[2] / "knowled
 CACHE_DIR = Path(os.getenv("CACHE_DIR", Path(__file__).resolve().parents[1] / ".cache"))
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.3"))
 BATCH_SIZE = 8
-
-# No site name here: "about the LetMeLens website" pulled every question toward the chunks that
-# describe the whole site. Queries only; the docs are embedded without a prefix.
+HISTORY_MESSAGES = 2  
 QUERY_PREFIX = ("Instruct: Given a user's question, retrieve the help passage "
                 "that answers it\nQuery: ")
 FALLBACK_MESSAGE = ("Sorry, I don't have information about that yet. "
                     "I can answer questions about LetMeLens features and its creator.")
+UNAVAILABLE_MESSAGE = "The assistant is temporarily unavailable. Please try again in a moment."
 SYSTEM_PROMPT = """You are the LetMeLens assistant. LetMeLens is a photography portfolio website.
 Answer the visitor's question using ONLY the information below.
 If that information does not contain the answer, say you don't know. Never guess.
 When explaining how to do something, use the page and button names exactly as written.
-Keep answers short: 2-4 sentences, or a short list of steps.
+Keep answers short: 1-3 sentences, or a short list of steps.
 Never mention "the context" or "the documents"; just answer naturally."""
+
 
 # --- The two models ---
 embeddings = OllamaEmbeddings(model="qwen3-embedding:0.6b", base_url=OLLAMA_URL,
@@ -93,26 +95,45 @@ def health():
     return {"status": "ok", "chunks": len(store.store)}
 
 
-@app.post("/api/chat")
-def chat(req: ChatRequest):
+def ndjson(**fields) -> str:
+    """One line of the stream: a JSON object, then a newline."""
+    return json.dumps(fields) + "\n"
+
+
+async def stream_answer(question: str, hits):
+    if not hits:
+        yield ndjson(type="sources", sources=[])
+        yield ndjson(type="token", text=FALLBACK_MESSAGE)
+        yield ndjson(type="done")
+        return
+
+    yield ndjson(type="sources", sources=sorted({doc.metadata["source"] for doc, _ in hits}))
+    context = "\n\n".join(doc.page_content for doc, _ in hits)
+    messages = [
+        ("system", SYSTEM_PROMPT),
+        ("human", f"Context:\n{context}\n\nQuestion: {question}"),
+    ]
     try:
-        results = store.similarity_search_with_score(QUERY_PREFIX + req.question, k=4)
-        hits = [(doc, score) for doc, score in results if score >= MIN_SCORE]
-        if not hits:
-            return {"answer": FALLBACK_MESSAGE, "sources": []}
-        #  ,"scores": [round(s, 3) for _, s in results]} (for reading the scores in the UI, for tuning MIN_SCORE)
-        context = "\n\n".join(doc.page_content for doc, _ in hits)
-        reply = llm.invoke([
-            ("system", SYSTEM_PROMPT),
-            ("human", f"Context:\n{context}\n\nQuestion: {req.question}"),
-        ])
+        async for piece in llm.astream(messages):
+            if piece.content:
+                yield ndjson(type="token", text=piece.content)
+    except Exception as exc:  # noqa: BLE001 - on purpose: any failure must reach the browser
+        # The 200 status is already sent, so a 503 is no longer possible: say it in the stream.
+        print(f"Ollama error while streaming: {exc!r}", flush=True)
+        yield ndjson(type="error", message=UNAVAILABLE_MESSAGE)
+        return
+    yield ndjson(type="done")
+
+
+@app.post("/api/chat")
+async def chat(req: ChatRequest):
+    try:
+        results = await store.asimilarity_search_with_score(QUERY_PREFIX + req.question, k=4)
     except (ConnectionError, ResponseError) as exc:
-        # Ollama unreachable or the model crashed: log one line, answer cleanly.
+        # Nothing is sent yet, so a normal error status still works.
         print(f"Ollama error: {exc}", flush=True)
-        raise HTTPException(status_code=503,
-                            detail="The assistant is temporarily unavailable. Please try again in a moment.")
-    return {
-        "answer": reply.content,
-        "sources": sorted({doc.metadata["source"] for doc, _ in hits})
-        #,"scores": [round(s, 3) for _, s in hits],  # for tuning MIN_SCORE
-    }
+        raise HTTPException(status_code=503, detail=UNAVAILABLE_MESSAGE)
+    hits = [(doc, score) for doc, score in results if score >= MIN_SCORE]
+    # X-Accel-Buffering: no -> Nginx passes each line on at once instead of waiting for the end.
+    return StreamingResponse(stream_answer(req.question, hits), media_type="application/x-ndjson",
+                             headers={"X-Accel-Buffering": "no"})
