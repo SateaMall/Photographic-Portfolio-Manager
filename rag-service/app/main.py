@@ -100,7 +100,7 @@ def chat(req: ChatRequest):
         hits = [(doc, score) for doc, score in results if score >= MIN_SCORE]
         if not hits:
             return {"answer": FALLBACK_MESSAGE, "sources": []}
-        #            ,"scores": [round(s, 3) for _, s in results]} (for reading the scores in the UI, for tuning MIN_SCORE)
+        #  ,"scores": [round(s, 3) for _, s in results]} (for reading the scores in the UI, for tuning MIN_SCORE)
         context = "\n\n".join(doc.page_content for doc, _ in hits)
         reply = llm.invoke([
             ("system", SYSTEM_PROMPT),
