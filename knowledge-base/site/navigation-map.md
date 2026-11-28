@@ -28,6 +28,8 @@ last_updated: 2026-11-25
 - **Privacy Notice** (`letmelens.com/privacy`): **Privacy Notice** link in the home page footer, or
   **Privacy Notice** under the sign-up form.
 
+Also asked as: What can I see without an account? Where is the privacy notice? How do I find a photographer's gallery?
+
 ## Where are the sign-up and sign-in pages?
 - **Create account** page (`/signup`): **Start the journey** or **Sign up** on the home page, or
   **Create one** under the sign-in form.
@@ -38,6 +40,8 @@ last_updated: 2026-11-25
 - **Create a new password** page (`/reset-password`): opened only from the link in the password reset
   email.
 
+Also asked as: Where is the login page? Where do I register? Where is Forgot password?
+
 ## How do I get into My Studio, the area where I manage my portfolio?
 My Studio is only for signed-in photographers.
 - **On a computer**: open your gallery (after signing in you land on it, or click **Open gallery** on
@@ -46,6 +50,8 @@ My Studio is only for signed-in photographers.
   **Configuration**.
 My Studio opens on **Profile overview**. The top bar shows **Manage** with your display name,
 **View gallery** and **Sign out**. The address bar shows `letmelens.com/<profile-link>/manage/...`.
+
+Also asked as: How do I get to my dashboard? How do I access my settings? Where is the admin area?
 
 ## What is in the My Studio menu?
 The left menu of My Studio is titled **Configuration** (on a phone, open it with the three-line menu
@@ -71,18 +77,17 @@ icon in the top bar). Its groups and links are:
   - **Delete account**: permanently delete the account.
 The arrow button at the top of the menu collapses or expands it.
 
+Also asked as: What is in the Configuration menu? Where do I upload photos? Where do I change my password? Where is the statistics page?
+
 ## How do I leave My Studio or sign out?
 - **View gallery** in the My Studio top bar opens your public gallery.
 - **Sign out** is in the My Studio top bar, and in the **Profile** menu of the gallery (**Sign out**
   under **My Studio**). On a phone, both are in the three-line menu.
 
+Also asked as: How do I go back to my gallery? Where is the sign out button?
+
 ## Where do I edit or delete one photo?
 Open the photo while signed in, from your gallery or from **Configure photos → Edit**. The buttons
 **Edit photo** and **Delete photo** appear next to the photo's title.
 
-## Questions this answers
-- Where is the settings page? Where is my dashboard / admin panel?
-- How do I get to My Studio? Where is Configuration?
-- Where do I upload photos? Where do I change my password?
-- How do I go back to my public gallery?
-- Where is the sign-in / log-in button?
+Also asked as: Where is the Edit photo button? Where do I delete a picture?

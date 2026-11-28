@@ -18,8 +18,8 @@ Files and folders starting with `_` (this guide, `_eval/`) are **not ingested**.
   - Write **Homepage photo order**, not "grid feature".
 - When one thing has several names on the site, list all of them. Example: the owner area is reached
   through **My Studio** (desktop menu) or **Configuration** (mobile menu), and its pages say **Manage**.
-- Put the words users are likely to type in `keywords` and in the "Questions this answers" list
-  (dashboard, settings, admin, account, upload, pictures…).
+- Put the words users are likely to type in `keywords` and in the "Also asked as:" line of each
+  section (dashboard, settings, admin, account, upload, pictures…).
 - A URL is a secondary hint ("the address bar shows `letmelens.com/your-link/manage/photos`"), never the
   main instruction. Users click; they rarely type addresses.
 
@@ -42,6 +42,11 @@ Files and folders starting with `_` (this guide, `_eval/`) are **not ingested**.
 6. Facts only. Personality, tone and greetings belong to the chatbot's system prompt, not here.
 7. Never invent a feature. If something is not possible, say so plainly ("There is no button to make a
    collection private").
+8. **End with one line `Also asked as:`** followed by 2–4 questions in the users' own words, each ending
+   with `?` (or a quoted error message). Leave a blank line before it. Never collect questions in a
+   separate section at the end of the file: a section with questions but no answer becomes a chunk that
+   is retrieved but useless. Do not copy the exact wording of `_eval/golden-questions.md`, or the
+   evaluation stops measuring anything.
 
 ## 4. Front matter (YAML, at the top of every file)
 
@@ -57,7 +62,7 @@ route: /{your-link}/manage/photos#queue      # address bar hint, secondary ("" i
 requires_login: true
 keywords: [add photos, import pictures]      # the words users type, incl. synonyms
 related: [studio-reorder-photos]             # ids of related files
-status: published                 # published | needs-input  (only "published" is ingested)
+status: published                 # published | needs-input | core  (only "published" is retrieved)
 last_updated: 2026-11-25          # date the content was last checked against the site/code
 ---
 ```
@@ -65,7 +70,10 @@ last_updated: 2026-11-25          # date the content was last checked against th
 ## 5. Ingestion notes (for whoever builds the pipeline)
 
 - Ingest only `status: published` files outside `_*` folders.
-- Always put `00-core/core-profile.md` in the system prompt; retrieve everything else.
+- `00-core/core-profile.md` has `status: core`: it is never retrieved, because a summary of the whole
+  app is close to every question and pushes the specific answers out of the top results. Load it
+  into the system prompt if the model needs the big picture. Every fact in it also exists in a
+  specific doc, so a new fact must go in a specific doc first.
 - Split on `##` headings (for example with `MarkdownHeaderTextSplitter` from
   `langchain-text-splitters`, headers `#` and `##`), then size-split only sections that are too long.
 - Prefix every chunk with `title` and the heading path, e.g.
@@ -73,8 +81,9 @@ last_updated: 2026-11-25          # date the content was last checked against th
   building the keyword index.
 - Keep the front matter as metadata (filter by `audience`, cite `title`, link `route`). The
   `keywords` list is worth adding to the chunk text too, so keyword search matches user vocabulary.
-- Drop the "Questions this answers" section into every chunk of its file, or index it as its own
-  chunk that points back to the file: it is the part written in the users' own words.
+- Each `##` section is one chunk and already contains its own "Also asked as:" questions, so no extra
+  processing is needed. Text placed between the `#` title and the first `##` would become a small
+  chunk of its own: keep that space empty.
 - Re-ingest a file when its content hash changes; delete its old chunks first.
 
 ## 6. Keeping it true

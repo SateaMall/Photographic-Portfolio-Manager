@@ -23,18 +23,19 @@ bio card.
 3. Click the collection card (cover, title and number of photos). The collection page opens.
 If the photographer has no collection, the **Collections** row is not shown.
 
+Also asked as: How do I open an album? Where are the collections of a photographer? How do I see a photo series?
+
 ## What is on a collection page?
 A Let Me Lens collection page shows, from top to bottom: the top menu with the photographer's name
 (click it to go back to the gallery), slides made of the first photos of the collection, the
 collection title with "collection by <photographer>" and its description, then the grid
 **Collection's photos** with every photo of the collection in the order chosen by the photographer.
 
+Also asked as: What does an album page show? How do I go back to the gallery from a collection?
+
 ## How do I move from one photo to the next in a collection?
 Open a photo from a Let Me Lens collection page. In the photo viewer, the **‹** (Previous photo) and
 **›** (Next photo) arrows on each side of the photo move through the collection in order. These arrows
 only appear for photos opened from a collection.
 
-## Questions this answers
-- How do I open an album? Where are the collections?
-- How do I go to the next photo in a collection?
-- How do I go back to the gallery from a collection?
+Also asked as: How do I go to the next photo? How do I browse photos inside an album? Where are the previous and next arrows?

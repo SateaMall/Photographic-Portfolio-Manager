@@ -15,15 +15,15 @@ last_updated: 2026-11-25
 
 # How does Let Me Lens use my personal data? (Privacy Notice summary)
 
-This is a plain-language summary of the Let Me Lens **Privacy Notice** (last updated 16 May 2026). The
-full text is at `letmelens.com/privacy` and is the reference.
-
 ## What personal data does Let Me Lens collect?
 According to its Privacy Notice, Let Me Lens collects: account data (email, password, first and last
 name), verification and sign-in session data, Google account details if you use
 **Continue with Google** (identifier, email, names, email verification status), the profile and
 portfolio content you choose to publish (display name, bio, public email, social links, collections,
-photos), and the messages you send to support.
+photos), and the messages you send to support. This file summarises the Let Me Lens **Privacy Notice**
+(last updated 16 May 2026); the full text at `letmelens.com/privacy` is the reference.
+
+Also asked as: What data do you collect about me? What information do you store? What does Google sign-in share?
 
 ## Why does Let Me Lens use this data?
 Let Me Lens uses the data to create and run your account and portfolio, verify your email and sign you
@@ -31,11 +31,15 @@ in, display what you chose to publish, keep the service secure and fix problems,
 obligations. The legal bases given are the contract (running your account), legitimate interests
 (security, support) and legal obligations.
 
+Also asked as: Why do you need my data? What is the legal basis?
+
 ## Who can see or receive my data?
 Public visitors see only what you publish on your gallery. Hosting, storage, email-delivery and
 technical providers process data to run the service, Google receives data if you use Google sign-in,
 and authorities only when the law requires it. Data may be transferred outside the EU/EEA through
 Google or a technical provider, with that provider's safeguards.
+
+Also asked as: Is my data shared? Who has access to my data? Is my data sent outside the EU?
 
 ## How long is my data kept?
 Account and portfolio data are kept while the account is active. Verification codes are kept until
@@ -43,17 +47,17 @@ used or expired, and session data until you sign out or the session expires. Whe
 account (**My Studio → Account → Delete account**), the account and its portfolio content are removed
 from the service, unless keeping something is required for security or legal reasons.
 
+Also asked as: How long do you keep my data? What happens to my data when I delete my account?
+
 ## Does Let Me Lens use cookies?
 Let Me Lens uses only essential session cookies, to keep you signed in and secure the service. The
 Privacy Notice states that consent would be asked before any analytics or marketing cookies are added.
+
+Also asked as: Do you use cookies? Do you track me? Are there advertising cookies?
 
 ## What are my rights and how do I use them?
 You can ask for access, correction, erasure, restriction, objection and portability of your data by
 writing to **support@letmelens.com**. You can also complain to the CNIL, the French data protection
 authority.
 
-## Questions this answers
-- What data do you collect about me? Do you use cookies?
-- Who sees my data? Is my data shared?
-- How long do you keep my data? How do I delete my data?
-- Is Let Me Lens GDPR compliant? Who do I contact about privacy?
+Also asked as: Is Let Me Lens GDPR compliant? How do I ask for my data? Who do I contact about privacy?

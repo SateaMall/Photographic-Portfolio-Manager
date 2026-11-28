@@ -25,9 +25,13 @@ On Let Me Lens you edit a photo from the photo itself, while signed in:
    saving.
 The **Edit photo** and **Delete photo** buttons only appear on your own photos, when you are signed in.
 
+Also asked as: How do I rename a photo? How do I change the description of a picture? How do I add the location of a photo? Where is the Edit photo button?
+
 ## What format must the capture year have?
 On Let Me Lens, **Capture year** must be a 4-digit year such as `2024`, between 1800 and 2100, or left
 empty. Otherwise the message "Capture year must be a 4-digit year." appears.
+
+Also asked as: What year format should I use? It says capture year must be a 4-digit year. Can I leave the year empty?
 
 ## How do I delete a photo?
 1. Open your photo on Let Me Lens (from your gallery, or **Configure photos → Edit**).
@@ -36,17 +40,16 @@ empty. Otherwise the message "Capture year must be a 4-digit year." appears.
 The photo is removed from your gallery for good, including from the collections and slides where it
 appeared. This cannot be undone.
 
+Also asked as: How do I remove a picture from my gallery? Can I undo deleting a photo? Does deleting a photo remove it from my albums?
+
 ## Can I replace the image file of a photo?
 No. On Let Me Lens the image file of an uploaded photo cannot be replaced. Upload the new version with
 **New photo**, add it where needed, then delete the old photo.
+
+Also asked as: Can I change the image of an uploaded photo? How do I upload a new version of a photo?
 
 ## Can I set themes on my photos?
 Not yet. The **Themes** shown under **More details** cannot be set from My Studio today. Title,
 description, country, city and year are the details you can edit.
 
-## Questions this answers
-- How do I rename a photo? How do I change its description?
-- How do I add the location / year to a photo?
-- How do I delete a picture?
-- Why don't I see the Edit photo button?
-- Can I replace a photo file?
+Also asked as: How do I add themes or tags to a photo? Can I categorise my photos? Why do my photos show no themes?

@@ -22,6 +22,8 @@ gallery."). Open **My Studio** and click **Profile overview** under **Profile**.
 **Save profile** at the bottom: the message "Profile settings saved." confirms it. Nothing is saved
 until you click **Save profile**.
 
+Also asked as: Where are my profile settings? Why did my profile changes disappear? How do I save my profile?
+
 ## How do I change my display name or bio?
 In the **About me** part of the Let Me Lens profile page:
 1. Change **Display name**: the name shown on your gallery, your bio card and in page titles. It cannot
@@ -29,25 +31,30 @@ In the **About me** part of the Let Me Lens profile page:
 2. Write your **Bio**: a short text shown under your name at the top of your gallery.
 3. Click **Save profile**.
 
+Also asked as: How do I change my name on my portfolio? How do I write my bio or biography? How do I edit the About me text?
+
 ## How do I change the color of my gallery?
 In the **Colors** part of the Let Me Lens profile page, set **Primary color**: click the color square
 to pick a color, or type a hex code such as `#fcfcfc` in the field next to it. Then click
 **Save profile**. A code that is not a valid hex color shows "Primary color must be a valid hex
-value.". The color is applied to your public gallery and photo viewer.
+value.". The color is applied to your public gallery and photo viewer. The **Primary color** is the
+only design setting: Let Me Lens has no choice of page layout, template or font.
 
-## How do I add my email, LinkedIn or Instagram?
-In the **Social media** part of the Let Me Lens profile page ("Add public links and contact details
-visible to visitors"):
-- **Public email**: the address visitors can copy with the envelope icon on your gallery. It can differ
-  from your sign-in email.
-- **LinkedIn username**: only the end of your LinkedIn address, for example `jean-dupont` for
-  `linkedin.com/in/jean-dupont`.
-- **Instagram username**: your handle, with or without `@`, for example `jeandupont`.
-Click **Save profile**. Each filled field adds an icon on your gallery; empty the field to remove it.
+Also asked as: How do I change the colours of my portfolio? Can I pick a theme color? How do I customise the look of my gallery? Can I choose another layout or template?
 
-## Questions this answers
-- How do I change my name? How do I write a bio / about me?
-- How do I change the colors of my portfolio?
-- How do I add my Instagram / LinkedIn / email?
-- Is my sign-in email shown publicly?
-- My changes disappeared, why? (Save profile)
+## Can I add my LinkedIn, Instagram or email to my portfolio?
+Yes. On Let Me Lens you can add your LinkedIn account, your Instagram account and a contact email to
+your portfolio. They appear as icons on the card with your name and bio, under the slides of your
+gallery, and visitors click them to reach you.
+1. Open **My Studio** and, under **Profile**, click **Social media** ("Add public links and contact
+   details visible to visitors").
+2. Fill in the fields you want:
+   - **LinkedIn username**: only the end of your LinkedIn address, for example `jean-dupont` for
+     `linkedin.com/in/jean-dupont`.
+   - **Instagram username**: your handle, with or without `@`, for example `jeandupont`.
+   - **Public email**: the address visitors copy with the envelope icon. It can differ from your
+     sign-in email.
+3. Click **Save profile**.
+Each filled field adds its icon next to your bio; empty a field to remove its icon.
+
+Also asked as: Can I put my LinkedIn on my profile? How do I add my Instagram account? How do I show my email on my gallery? Can I add social media links next to my bio?

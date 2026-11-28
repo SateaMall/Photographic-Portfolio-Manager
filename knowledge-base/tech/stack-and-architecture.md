@@ -26,6 +26,8 @@ Let Me Lens is a full-stack web application designed and developed by Satea AlMa
   version plus a medium version (up to 1600 px wide) and a thumbnail (up to 400 px wide), so pages load
   fast.
 
+Also asked as: What is the tech stack? Which framework, language and database are used? Is it built with React and Spring Boot?
+
 ## Which libraries power the gallery features?
 Main open-source libraries used by the Let Me Lens interface:
 - **react-photo-album**: the justified photo grid.
@@ -39,16 +41,22 @@ Main open-source libraries used by the Let Me Lens interface:
 On the server, **Thumbnailator** creates the resized photo versions, and **springdoc-openapi** documents
 the API for development.
 
+Also asked as: What libraries does Let Me Lens depend on? Which open-source packages are used? How is drag and drop made?
+
 ## How is Let Me Lens deployed?
 Let Me Lens runs in production on a Linux cloud server. Satea AlMallouhi automated the deployment with
 Docker containers and a CI/CD pipeline built with Jenkins, so each new version is built and deployed
 automatically. The AI coding agent OpenCode was used to help with tests, debugging and fixing security
 flaws.
 
+Also asked as: Where is the site hosted? Does Let Me Lens use Docker or CI/CD? How are new versions released?
+
 ## How does sign-in work technically?
 Let Me Lens supports email-and-password accounts (passwords are stored hashed, never in clear text) with
 a 4-digit email verification code, and Google sign-in through OAuth 2.0 / OpenID Connect. A signed-in
 user is kept signed in with a secure session cookie.
+
+Also asked as: How are passwords stored? How does Google login work? Is the login secure?
 
 ## How does Let Me Lens help galleries appear in search engines?
 The Let Me Lens server generates page titles, descriptions and preview images for every public
@@ -56,9 +64,4 @@ gallery, collection and photo, publishes a `robots.txt` and a `sitemap.xml` that
 collections and photos (with their images), so search engines and social networks show proper
 previews.
 
-## Questions this answers
-- What technologies is the site built with? What is the tech stack?
-- Which framework / language / database is used?
-- What libraries does Let Me Lens depend on?
-- How are photos stored?
-- Who developed the website?
+Also asked as: Will my portfolio appear on Google? Is there a sitemap? Why does my link show a preview on social networks?

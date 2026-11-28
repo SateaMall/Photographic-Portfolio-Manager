@@ -23,23 +23,29 @@ subject "Verify your email"). On the **Verify your email** page:
 3. Click **Verify email**.
 Your account is activated, you are signed in automatically, and your new gallery opens.
 
-## How long is the verification code valid?
-A Let Me Lens verification code is valid for **15 minutes** and works once. After that, request a new
-one with **Resend code**.
+Also asked as: Where do I put my code? How do I activate my account? How do I confirm my email?
 
-## I did not receive the code. How do I get a new one?
-On the Let Me Lens **Verify your email** page, make sure the **Email** field is filled in, then click
-**Resend code**. The message "A fresh verification code was sent." confirms it. Check your spam folder.
+## How long is the verification code valid?
+The 4-digit verification code that Let Me Lens sends by email after sign-up is valid for **15 minutes**
+and works once. If it is refused ("Invalid or expired verification code"), request a new email with
+**Resend code** and use the newest code.
+
+Also asked as: My code expired. How long does the verification code last? Why is my code invalid?
+
+## I did not receive my verification code by email. How do I get a new one?
+After sign-up, Let Me Lens emails the 4-digit verification code to the address you signed up with
+(email subject "Verify your email"). If that email does not arrive:
+1. Check your spam or junk folder, and the spelling of your email address.
+2. On the **Verify your email** page, make sure the **Email** field is filled in.
+3. Click **Resend code**. The message "A fresh verification code was sent." confirms a new email.
 Limits: you must wait **60 seconds** between two requests, and you can request at most **6 codes per
 hour**; otherwise the page tells you how long to wait.
+
+Also asked as: I didn't receive the email with the code. How do I resend the code? The verification email never arrived.
 
 ## How do I get back to the verification page later?
 If you close the Let Me Lens verification page, simply try to sign in with your email and password: the
 site sends you back to **Verify your email** with "Please verify your email to continue.". Click
 **Resend code** if your previous code has expired.
 
-## Questions this answers
-- Where do I put my code? How do I activate my account?
-- I didn't get the email / code. How do I resend it?
-- My code doesn't work / expired.
-- How long is the code valid?
+Also asked as: I closed the verification page, what now? How do I verify my email later? Where is the verify email page?

@@ -30,6 +30,8 @@ Messages shown on the Let Me Lens **Welcome back** (sign-in) page:
 - "Your Google account must have a verified email address." – verify the email of your Google account
   at Google, then try again.
 
+Also asked as: I can't log in. It says invalid email or password. Why does Google sign-in fail? Why am I asked to verify my email when I log in?
+
 ## Sign-up and verification errors
 Messages shown on the Let Me Lens **Create account** and **Verify your email** pages:
 - "Enter a valid email and a password with at least 8 characters." – fix the email or use a longer
@@ -43,6 +45,8 @@ Messages shown on the Let Me Lens **Create account** and **Verify your email** p
 - "Too many verification code requests for this email. Please try again in …" – at most 6 codes per
   hour; wait the time shown.
 
+Also asked as: My verification code is refused. It says email already exists. Why can't I create my account? It says too many verification code requests.
+
 ## Password reset errors
 Messages shown on the Let Me Lens password reset pages:
 - "Invalid or expired password reset link." – the link is older than 30 minutes or was already used;
@@ -53,6 +57,8 @@ Messages shown on the Let Me Lens password reset pages:
   the new password fields.
 - "Too many reset link requests for this email. Please try again in …" – at most 6 links per hour.
 
+Also asked as: My reset link doesn't work. It says invalid or expired password reset link. Why can't I reset my password?
+
 ## Upload errors
 Messages shown on the Let Me Lens **New photo** screen:
 - "Skipped unsupported or duplicate files: …" – only JPEG, PNG and WEBP are accepted, and the same file
@@ -61,6 +67,8 @@ Messages shown on the Let Me Lens **New photo** screen:
   reduce the file size (export at a smaller size or higher compression) and try again.
 - "File is not a readable image" – the file is damaged or not really an image; export it again.
 - "Capture year must be between 1800 and 2100" – fix the **Year** field or leave it empty.
+
+Also asked as: My photo won't upload. Why was my file skipped? It says payload too large. Why can't I upload HEIC or RAW files?
 
 ## Profile and collection errors
 Messages shown in Let Me Lens **My Studio**:
@@ -74,14 +82,11 @@ Messages shown in Let Me Lens **My Studio**:
   another gallery; use **Profile → My Studio** to open your own.
 - A red message with **Retry save** – an automatic save failed; click **Retry save** or reload the page.
 
+Also asked as: Why is my profile link already taken? Why can't I save my profile? What does Retry save mean? It says this page is only available for your own main profile.
+
 ## My gallery link opens the home page instead of my gallery
 On Let Me Lens, an address that does not match any gallery redirects to the home page. Check the
 spelling of the link. If you recently changed your link in **Account → Profile link**, the old address
 no longer works: share the new one.
 
-## Questions this answers
-- I can't sign in. It says invalid email or password.
-- My verification code doesn't work.
-- My photo won't upload. It says file too large / unsupported.
-- What does "That profile link is already taken" mean?
-- My link doesn't work anymore.
+Also asked as: My link doesn't work anymore. Why does my gallery link go to the home page? My portfolio address is broken.

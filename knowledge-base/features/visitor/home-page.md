@@ -26,6 +26,8 @@ it shows:
 4. The footer: "© 2026 Let Me Lens", "Created by Satea ALMALLOUHI" (a link to Satea's gallery), the
    support address **support@letmelens.com** and the **Privacy Notice** link.
 
+Also asked as: What is on the home page? What is on the landing page? Where is the support email on the home page?
+
 ## What do the buttons in the home page menu do?
 The menu at the top of the Let Me Lens home page has:
 - **Let me Lens** (logo, left): back to the home page.
@@ -35,13 +37,11 @@ The menu at the top of the Let Me Lens home page has:
   **Open gallery** and opens your own gallery.
 On a phone, these links are behind the menu icon (three lines) at the top right.
 
+Also asked as: What does Exemple do? What does Why Us show? Where is the example portfolio? How do I go back to the home page?
+
 ## What does the Start the journey button do?
 On the Let Me Lens home page, **Start the journey** opens the **Create account** page when you are not
 signed in. When you are signed in, the same button is called **Open gallery** and takes you to your own
 gallery.
 
-## Questions this answers
-- What is on the home page? What does "Start the journey" do?
-- Where is the example portfolio?
-- What does "Why Us" show?
-- How do I go back to the home page?
+Also asked as: What does Start the journey do? What does Open gallery do?

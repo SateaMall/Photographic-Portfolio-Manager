@@ -24,10 +24,14 @@ last_updated: 2026-11-25
 If you do not remember your current password, sign out and use **Forgot password?** on the sign-in
 page instead.
 
+Also asked as: How do I change my password? Where is the password setting? How do I update my password?
+
 ## Can I add a password to an account created with Google?
 Yes. If you signed up on Let Me Lens with **Continue with Google**, your account has no password yet.
 Go to **My Studio → Account → Password**, leave **Current password** empty, type the **New password**
 twice and click **Update password**. You can then sign in with Google or with your email and password.
+
+Also asked as: I use Google sign-in, can I set a password? Can I log in with email if I signed up with Google?
 
 ## What errors can appear when changing the password?
 On the Let Me Lens **Password** section, the messages mean:
@@ -36,7 +40,4 @@ On the Let Me Lens **Password** section, the messages mean:
 - "Current password is incorrect." – the current password is wrong.
 - "Current password is required." – fill in **Current password**.
 
-## Questions this answers
-- How do I change my password? Where is the password setting?
-- Can I set a password if I use Google?
-- It says my current password is incorrect.
+Also asked as: It says my current password is incorrect. Why won't my new password save? What does New password and confirmation must match mean?

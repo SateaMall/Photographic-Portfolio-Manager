@@ -22,12 +22,16 @@ a good living from their work, and a free portfolio is a way to support them. Sa
 help **emerging photographers**, who may hesitate to show their work because of the cost of a portfolio
 website: Let Me Lens is free, to encourage them to share what matters to them.
 
+Also asked as: Why was Let Me Lens created? Why did Satea make the site free? What is the mission of Let Me Lens? Who is Let Me Lens made for?
+
 ## How did Satea AlMallouhi build Let Me Lens?
 Satea AlMallouhi designed and developed Let Me Lens alone, as an independent full-stack project, and it
 runs in production. Satea built it in Java and TypeScript with REST APIs and a relational database
 (Spring Boot, React, PostgreSQL, OpenAPI), automated its deployment on a Linux cloud server with Docker,
 and set up a CI/CD pipeline with Jenkins. Satea also used the AI coding agent OpenCode to help with
 tests, debugging and fixing security flaws.
+
+Also asked as: How was Let Me Lens built? Did Satea build the site alone? Who deployed the site and how?
 
 ## What technical skills does Satea AlMallouhi have?
 According to Satea AlMallouhi's CV:
@@ -38,6 +42,8 @@ According to Satea AlMallouhi's CV:
   cloud).
 - **Specialisation**: software engineering with a Data & AI focus (Master's degree), and secure
   development (Codebashing certification).
+
+Also asked as: What are Satea's skills? Which programming languages does Satea know? Does Satea know Java, Python or DevOps?
 
 ## What other projects has Satea AlMallouhi built?
 Besides Let Me Lens, Satea AlMallouhi's projects include:
@@ -51,8 +57,4 @@ Besides Let Me Lens, Satea AlMallouhi's projects include:
   processing.
 Several of these projects are on Satea's GitHub: github.com/SateaMall.
 
-## Questions this answers
-- Why did Satea create Let Me Lens? Why is Let Me Lens free?
-- How was Let Me Lens built and deployed?
-- What are Satea's skills? What technologies does Satea know?
-- What other projects has Satea made?
+Also asked as: What other projects did Satea make? Does Satea have other apps or projects? Where can I see Satea's code?

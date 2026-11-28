@@ -22,6 +22,8 @@ photos, groups them into **Collections**, and gets a public gallery at
 as "Portfolios made especially for photographers" and says a portfolio can be prepared in 5 minutes.
 Let Me Lens was created by Satea AlMallouhi.
 
+Also asked as: What is this website about? What is Let Me Lens for? What does this site do?
+
 ## Why choose Let Me Lens for a photography portfolio?
 The Let Me Lens home page highlights four strengths, each shown as a section when you scroll down
 (the **Why Us** menu link jumps to them):
@@ -33,6 +35,8 @@ The Let Me Lens home page highlights four strengths, each shown as a section whe
   of the profile, a **Primary color**, a display name, a bio and social links.
 - **Analytics**: "See how your portfolio performs over time". **Statistics** in My Studio show visits
   today, in the last 30 days and all time, plus a monthly or yearly chart.
+
+Also asked as: Why should I use Let Me Lens? What are the advantages of Let Me Lens? Why Let Me Lens rather than Instagram?
 
 ## What else makes Let Me Lens practical?
 - **Free**: no plan, subscription or payment. Let Me Lens was made free to support photographers,
@@ -49,14 +53,11 @@ The Let Me Lens home page highlights four strengths, each shown as a section whe
 - **Respect for your data**: only essential sign-in cookies are used, and the account with all photos
   can be deleted at any time from **Account → Delete account**.
 
+Also asked as: Is Let Me Lens free? Is it easy to set up? Will my portfolio appear on Google?
+
 ## What does a Let Me Lens gallery look like?
 The best way to see one is the example gallery of the site's creator: click **Exemple** in the top
 menu of the home page, or **Example** in the "Ready to share your work?" section at the bottom of the
 home page. Both open `letmelens.com/satea-almallouhi`.
 
-## Questions this answers
-- What is Let Me Lens? What is this website for?
-- Why should I use Let Me Lens for my photography portfolio?
-- What are the advantages of Let Me Lens?
-- Can I see an example of a portfolio?
-- Is Let Me Lens good on mobile?
+Also asked as: Is there an example of a portfolio? Is there a demo gallery? What does a portfolio look like?

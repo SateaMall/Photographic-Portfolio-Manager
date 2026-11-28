@@ -19,8 +19,10 @@ CACHE_DIR = Path(os.getenv("CACHE_DIR", Path(__file__).resolve().parents[1] / ".
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.3"))
 BATCH_SIZE = 8
 
-QUERY_PREFIX = ("Instruct: Given a question about the LetMeLens website, "
-                "retrieve passages that answer it\nQuery: ")
+# No site name here: "about the LetMeLens website" pulled every question toward the chunks that
+# describe the whole site. Queries only; the docs are embedded without a prefix.
+QUERY_PREFIX = ("Instruct: Given a user's question, retrieve the help passage "
+                "that answers it\nQuery: ")
 FALLBACK_MESSAGE = ("Sorry, I don't have information about that yet. "
                     "I can answer questions about LetMeLens features and its creator.")
 SYSTEM_PROMPT = """You are the LetMeLens assistant. LetMeLens is a photography portfolio website.
@@ -49,7 +51,7 @@ def load_chunks():
             continue
         for chunk in splitter.split_text(post.content):
             chunk.page_content = f"{post.get('title', path.stem)}\n{chunk.page_content}"
-            chunk.metadata |= {"source": path.name, "route": post.get("route")}
+            chunk.metadata |= {"id": post.get("id"), "source": path.name, "route": post.get("route")}
             chunks.append(chunk)
     return chunks
 
@@ -97,8 +99,8 @@ def chat(req: ChatRequest):
         results = store.similarity_search_with_score(QUERY_PREFIX + req.question, k=4)
         hits = [(doc, score) for doc, score in results if score >= MIN_SCORE]
         if not hits:
-            return {"answer": FALLBACK_MESSAGE, "sources": [],
-                    "scores": [round(s, 3) for _, s in results]}
+            return {"answer": FALLBACK_MESSAGE, "sources": []}
+        #            ,"scores": [round(s, 3) for _, s in results]} (for reading the scores in the UI, for tuning MIN_SCORE)
         context = "\n\n".join(doc.page_content for doc, _ in hits)
         reply = llm.invoke([
             ("system", SYSTEM_PROMPT),
@@ -111,6 +113,6 @@ def chat(req: ChatRequest):
                             detail="The assistant is temporarily unavailable. Please try again in a moment.")
     return {
         "answer": reply.content,
-        "sources": sorted({doc.metadata["source"] for doc, _ in hits}),
-        "scores": [round(s, 3) for _, s in hits],  # temporary, for tuning MIN_SCORE
+        "sources": sorted({doc.metadata["source"] for doc, _ in hits})
+        #,"scores": [round(s, 3) for _, s in hits],  # for tuning MIN_SCORE
     }

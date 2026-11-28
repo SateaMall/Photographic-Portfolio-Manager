@@ -9,7 +9,7 @@ route: /
 requires_login: false
 keywords: [about the site, what is this website, letmelens, let me lens]
 related: [site-overview, site-navigation-map, site-ui-vocabulary, about-satea-almallouhi]
-status: published
+status: core             # not retrieved: system-prompt material only (see _guide)
 last_updated: 2026-11-25
 ---
 
@@ -30,8 +30,8 @@ photographers, especially emerging ones who might hesitate because of the cost o
 Let Me Lens was designed and built by **Satea AlMallouhi** (written "Satea ALMALLOUHI" in the site
 footer), a full-stack software engineer and photographer from Homs, Syria, based in Montpellier,
 France. Satea's own portfolio, at `letmelens.com/satea-almallouhi`, is the example gallery that the
-**Exemple** and **Example** buttons open. Recruiters can reach Satea on LinkedIn
-(linkedin.com/in/satea-almallouhi).
+**Exemple** and **Example** buttons open. Satea's contacts: LinkedIn linkedin.com/in/satea-almallouhi
+(preferred for recruiters), Instagram @satea_almallouhi, email sate3.mallouhi@live.com.
 
 ## Who uses Let Me Lens?
 - **Visitors** browse portfolios without an account: open collections, view photos full screen,
