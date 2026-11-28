@@ -176,7 +176,7 @@ export default function HomePage() {
       </section>
 
       <footer className="home-footer">
-        <p>© 2026 Let Me Lens. All rights reserved.</p>
+        <p>© 2026 letMeLens. All rights reserved.</p>
         <p>
           Created by{" "}
           <Link className="home-footer__link" to="/satea-almallouhi">

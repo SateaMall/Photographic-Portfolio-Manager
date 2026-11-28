@@ -13,14 +13,14 @@ export default function PrivacyNoticePage() {
           <p className="legal-eyebrow">Legal</p>
           <h1 className="legal-title">Privacy Notice</h1>
           <p className="legal-meta">
-            Last updated: 16 May 2026. This notice explains how Let Me Lens processes personal data when you
-            create an account, sign in, publish a portfolio, or contact us.
+            Last updated: 28 November 2026. This notice explains how letMeLens processes personal data when you
+            create an account, sign in, publish a portfolio, use the assistant, or contact us.
           </p>
 
           <section className="legal-section">
             <h2>1. Who is responsible for your data?</h2>
             <p>
-              Let Me Lens is responsible for the personal data described in this notice. For privacy questions
+              letMeLens is responsible for the personal data described in this notice. For privacy questions
               or requests, contact <a className="legal-link" href="mailto:support@letmelens.com">support@letmelens.com</a>.
             </p>
           </section>
@@ -122,6 +122,28 @@ export default function PrivacyNoticePage() {
               non-essential analytics or marketing cookies later, we will provide separate notice and request
               consent where required.
             </p>
+          </section>
+
+          <section className="legal-section">
+            <h2>11. The letMeLens assistant</h2>
+            <p>
+              The assistant (the chat button at the bottom of the page) answers questions about letMeLens and its
+              creator. Your question is sent to our server, where an AI model running on that server writes the
+              answer. Your question is not sent to an outside AI provider.
+            </p>
+            <ul>
+              <li>
+                We do not store your questions or the answers. The conversation exists only in your browser tab
+                and disappears when you close or reload the page.
+              </li>
+              <li>
+                As for any request to the site, technical logs may record that a request was made, such as its
+                time and your IP address, but not what you typed.
+              </li>
+              <li>Please do not type personal information, such as a phone number, an address, or a password.</li>
+              <li>Answers are generated automatically from our help pages and can contain mistakes.</li>
+            </ul>
+            <p>We process your questions on the basis of our legitimate interest in helping visitors use the service.</p>
           </section>
 
           <p className="legal-footer">

@@ -128,7 +128,7 @@ public class FrontendShellService {
                 <meta name="robots" content="%s" />
                 <meta property="og:locale" content="en_US" />
                 <meta property="og:type" content="%s" />
-                <meta property="og:site_name" content="Let Me Lens" />
+                <meta property="og:site_name" content="letMeLens" />
                 <meta property="og:title" content="%s" />
                 <meta property="og:description" content="%s" />
                 <meta property="og:url" content="%s" />

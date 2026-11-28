@@ -1,4 +1,4 @@
-# Let Me Lens
+# letMeLens
 
 Multi-user photography portfolio platform built with React, TypeScript, Spring Boot, PostgreSQL, and local file storage.
 
@@ -10,7 +10,7 @@ Reuse, copying, modification, or redistribution of any part of this codebase is 
 
 ## Overview
 
-Let Me Lens is a gallery platform for photographers.
+letMeLens is a gallery platform for photographers.
 Visitors can browse public portfolios, albums, and photos.
 Authenticated owners can manage their profile, upload photos, organize albums, and review portfolio open statistics.
 
@@ -263,5 +263,6 @@ Recommended validation today:
 
 ## Project Identity
 
-The product name used across the application UI is `Let Me Lens`.
+The product name used across the application UI is `letMeLens` (the home page title is `letMeLens. Share what matters to you`).
+The marketing navbar wordmark intentionally stays `Let me Lens`, rendered in spaced capitals as `LET ME LENS`.
 The repository name remains `photo_gallery`.

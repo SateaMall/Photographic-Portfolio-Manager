@@ -149,3 +149,10 @@ export type UploadPhotoDraft = {
   city: string;
   captureYear: string;
 };
+
+// One line of the /api/chat stream (rag-service sends one JSON object per line).
+export type ChatEvent =
+  | { type: "sources"; sources: string[] }
+  | { type: "token"; text: string }
+  | { type: "done" }
+  | { type: "error"; message: string };

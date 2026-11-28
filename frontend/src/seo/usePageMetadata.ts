@@ -10,10 +10,12 @@ export type PageMetadata = {
   type?: string;
 };
 
-export const DEFAULT_SITE_TITLE = "Let Me Lens";
-export const DEFAULT_SITE_DESCRIPTION = "Let Me Lens empowers photographers to share what matters to them.";
+export const DEFAULT_SITE_TITLE = "letMeLens";
+export const DEFAULT_HOME_TITLE = "letMeLens. Share what matters to you";
+export const DEFAULT_SITE_DESCRIPTION =
+  "Create your photography portfolio: upload your photos, organize them into albums, and share a customizable public gallery that's yours.";
 export const DEFAULT_SITE_IMAGE_PATH = "/preview/default-image";
-export const DEFAULT_SITE_IMAGE_ALT = "Let Me Lens preview";
+export const DEFAULT_SITE_IMAGE_ALT = "letMeLens preview";
 // Must match frontend/public/letmelens-og.png served by DEFAULT_SITE_IMAGE_PATH
 const DEFAULT_SITE_IMAGE_DETAILS = {
   "og:image:type": "image/png",
@@ -64,7 +66,7 @@ function getOrCreateCanonicalLink() {
 
 export function buildSiteMetadata(): PageMetadata {
   return {
-    title: DEFAULT_SITE_TITLE,
+    title: DEFAULT_HOME_TITLE,
     description: DEFAULT_SITE_DESCRIPTION,
     canonicalPath: "/",
     imageUrl: DEFAULT_SITE_IMAGE_PATH,
