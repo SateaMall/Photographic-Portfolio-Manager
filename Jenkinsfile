@@ -31,8 +31,7 @@ pipeline {
           sh '''
             npm ci
             npm run lint
-            VITE_API_BASE_URL="" npm run build
-            VITE_CHAT_ENABLED=true
+            VITE_API_BASE_URL=""  VITE_CHAT_ENABLED=true  npm run build
           '''
         }
       }
