@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { FormEvent, KeyboardEvent, ReactNode } from "react";
+import type { KeyboardEvent, ReactNode, SubmitEvent } from "react";
 import { IoChatbubbleEllipsesOutline, IoClose, IoSend, IoStop } from "react-icons/io5";
 
 import { streamChat } from "../../api/chat";
@@ -51,7 +51,7 @@ export function ChatWidget() {
     setMessages((current) => current.map((message) => (message.id === id ? change(message) : message)));
   }
 
-  async function ask(event: FormEvent<HTMLFormElement>) {
+  async function ask(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const text = question.trim();
     if (!text || busy) return;
@@ -108,7 +108,7 @@ export function ChatWidget() {
           <header className="chat-widget__header">
             <div>
               <p className="chat-widget__title">LetMeLens assistant</p>
-              <p className="chat-widget__subtitle">Answers from the LetMeLens help pages</p>
+              <p className="chat-widget__subtitle">LLM Qwen model, based on the LetMeLens documentation</p>
             </div>
             <button type="button" className="chat-widget__close" onClick={close} aria-label="Close the assistant">
               <IoClose aria-hidden="true" />
@@ -118,9 +118,7 @@ export function ChatWidget() {
           <div className="chat-widget__messages" ref={listRef} aria-live="polite">
             {messages.length === 0 && (
               <p className="chat-widget__intro">
-                Ask how to use LetMeLens, or about its creator. Each question is answered on its own, so
-                include the details every time. Answers can contain mistakes. Please don't share personal
-                information.
+                Ask how to use LetMeLens, or about its creator. Ask question clearly and include details in each message since each one is handled on its own. Answers can contain mistakes.
               </p>
             )}
 
