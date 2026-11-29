@@ -38,6 +38,26 @@ services:
       timeout: 10s
       retries: 3
 
+  rag:
+    build:
+      context: ..
+      dockerfile: rag-service/Dockerfile
+    image: letmelens-rag
+    container_name: letmelens_rag
+    restart: unless-stopped
+    environment:
+      OLLAMA_URL: "http://ollama:11434"
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - rag-cache:/app/rag-service/.cache
+    depends_on:
+      ollama:
+        condition: service_healthy
+    mem_limit: 512m
+    memswap_limit: 512m
+
 volumes:
   pgdata:
   ollama:
+  rag-cache:
