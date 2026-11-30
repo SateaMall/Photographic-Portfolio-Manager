@@ -18,15 +18,15 @@ RUN uv sync --frozen --no-dev
 COPY rag-service/app ./app
 COPY knowledge-base /app/knowledge-base
 
-# 3. Run as a normal user, not root. .cache holds the embeddings (a volume in docker compose).
-RUN useradd --create-home appuser && mkdir .cache && chown appuser .cache
+# 3. Run as a normal user, not root.
+RUN useradd --create-home appuser
 USER appuser
-
 ENV PATH="/app/rag-service/.venv/bin:$PATH"
 EXPOSE 8000
 
-# Healthy = /health answers. The first start embeds every chunk (a few minutes), hence the long start period.
-HEALTHCHECK --interval=30s --timeout=5s --start-period=10m --retries=3 \
+# Healthy = /health answers, which also checks the vector database. The API no longer embeds at startup.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
+
     CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
 
 # 0.0.0.0 = listen on the container's network. docker compose only publishes it on the server's 127.0.0.1.
