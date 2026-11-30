@@ -1,0 +1,7 @@
+# Store and check out every text file with LF (Linux style), on every OS.
+# Git detects binary files (images, jars) by itself and never converts them.
+* text=auto eol=lf
+
+# Windows-only scripts need CRLF to run correctly
+*.cmd text eol=crlf
+*.bat text eol=crlf

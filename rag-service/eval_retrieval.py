@@ -6,8 +6,8 @@ It uses the same vector store and search as the app, but only the embedding mode
 the chat model is never called.
 """
 import sys
-
-from app.main import KB_DIR, MIN_SCORE, QUERY_PREFIX, store
+from app.kb import KB_DIR
+from app.main import MIN_SCORE, QUERY_PREFIX, store
 
 GOLDEN_FILE = KB_DIR / "_eval" / "golden-questions.md"
 APP_K = 4                   # the app sends its top 4 chunks to the chat model

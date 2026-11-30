@@ -45,14 +45,51 @@ services:
     image: letmelens-rag
     container_name: letmelens_rag
     restart: unless-stopped
+    env_file:
+      - .env.rag
     environment:
       OLLAMA_URL: "http://ollama:11434"
     ports:
       - "127.0.0.1:8000:8000"
-    volumes:
-      - rag-cache:/app/rag-service/.cache
     depends_on:
       ollama:
+        condition: service_healthy
+      ragdb:
+        condition: service_healthy
+    mem_limit: 512m
+
+  ragdb:
+    image: pgvector/pgvector:0.8.7-pg16
+    container_name: letmelens_ragdb
+    restart: unless-stopped
+    env_file:
+      - .env.ragdb
+    volumes:
+      - ragdb-data:/var/lib/postgresql/data
+      - ../rag-service/db/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 256m
+    memswap_limit: 256m
+    
+  rag-ingest:
+    build:
+      context: ..
+      dockerfile: rag-service/Dockerfile
+    image: letmelens-rag
+    profiles: ["tools"]
+    command: ["python", "-m", "app.ingest"]
+    env_file:
+      - .env.rag-ingest
+    environment:
+      OLLAMA_URL: "http://ollama:11434"
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ragdb:
         condition: service_healthy
     mem_limit: 512m
     memswap_limit: 512m
@@ -61,3 +98,4 @@ volumes:
   pgdata:
   ollama:
   rag-cache:
+  ragdb-data:
