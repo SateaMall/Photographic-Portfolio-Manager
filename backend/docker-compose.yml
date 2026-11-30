@@ -45,10 +45,9 @@ services:
     image: letmelens-rag
     container_name: letmelens_rag
     restart: unless-stopped
-    env_file:
-      - .env.rag
     environment:
       OLLAMA_URL: "http://ollama:11434"
+      RAG_DB_URL: "postgresql+psycopg://rag_reader:${RAG_READER_PASSWORD:?is missing in backend/.env}@ragdb:5432/rag"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -57,13 +56,14 @@ services:
       ragdb:
         condition: service_healthy
     mem_limit: 512m
+    memswap_limit: 512m
 
   ragdb:
     image: pgvector/pgvector:0.8.7-pg16
     container_name: letmelens_ragdb
     restart: unless-stopped
     env_file:
-      - .env.ragdb
+      - .env
     volumes:
       - ragdb-data:/var/lib/postgresql/data
       - ../rag-service/db/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
@@ -82,10 +82,9 @@ services:
     image: letmelens-rag
     profiles: ["tools"]
     command: ["python", "-m", "app.ingest"]
-    env_file:
-      - .env.rag-ingest
     environment:
       OLLAMA_URL: "http://ollama:11434"
+      RAG_DB_URL: "postgresql+psycopg://rag_indexer:${RAG_INDEXER_PASSWORD:?is missing in backend/.env}@ragdb:5432/rag"
     depends_on:
       ollama:
         condition: service_healthy
@@ -97,5 +96,4 @@ services:
 volumes:
   pgdata:
   ollama:
-  rag-cache:
   ragdb-data:
