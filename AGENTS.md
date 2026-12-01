@@ -11,6 +11,9 @@
 - `backend/src/main/resources/application.yml` - shared non-secret backend defaults.
 - `backend/src/main/resources/application-dev.yml` - dev-profile overrides for H2 and local testing.
 - `backend/.env.server` and `backend/.env.local` - ignored environment-specific config.
+- `rag-service/` - Python FastAPI AI assistant (RAG over `knowledge-base/`, LangChain + Ollama + pgvector).
+- `docker-compose.yml` (repository root) - local Postgres plus the AI assistant containers; run compose commands from the root and always name the service.
+- `.env` (repository root) - ignored; the AI assistant's database passwords, read automatically by docker compose. Template: `.env.example`.
 - `storage/` - local photo storage root.
 - Top-level `package.json` is not the main app entry point; use `frontend/package.json` for frontend work.
 

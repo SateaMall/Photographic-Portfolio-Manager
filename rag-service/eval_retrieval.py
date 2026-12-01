@@ -1,13 +1,15 @@
 """Retrieval evaluation: does the search find the right document for each golden question?
 
-Run it from rag-service/, with OLLAMA_URL set like for the app:
-    uv run python eval_retrieval.py
-It uses the same vector store and search as the app, but only the embedding model:
-the chat model is never called.
+It runs inside the rag container, so it uses the app's own search() on the real pgvector index.
+From the repository root:
+    docker compose run --rm --build rag python eval_retrieval.py
+(on your PC, add: --no-deps -e OLLAMA_URL=http://host.docker.internal:18434)
+Only the embedding model is used: the chat model is never called.
 """
-import sys
-from app.kb import KB_DIR
-from app.main import MIN_SCORE, QUERY_PREFIX, store
+import asyncio
+
+from app.kb import KB_DIR, load_chunks
+from app.main import MIN_SCORE, search
 
 GOLDEN_FILE = KB_DIR / "_eval" / "golden-questions.md"
 APP_K = 4                   # the app sends its top 4 chunks to the chat model
@@ -32,15 +34,13 @@ def read_golden_questions():
 def first_useful_hit(results, expected_ids):
     """Rank (1 = best) and score of the first chunk from an expected doc that holds an answer."""
     for rank, (doc, score) in enumerate(results, start=1):
-        if doc.metadata.get("id") in expected_ids and doc.metadata.get("section") != QUESTIONS_ONLY:
+        if doc.metadata.get("doc_id") in expected_ids and doc.metadata.get("section") != QUESTIONS_ONLY:
             return rank, score
     return None, None
 
 
-def main():
-    known_ids = {entry["metadata"].get("id") for entry in store.store.values()}
-    if known_ids == {None}:
-        sys.exit("The chunks have no 'id' in their metadata: add it in load_chunks() in app/main.py first.")
+async def main():
+    known_ids = {chunk.metadata["id"] for chunk in load_chunks()}  # ids of the published docs
 
     to_answer, to_refuse = read_golden_questions()
     ranks, correct_scores, misses = [], [], []
@@ -53,7 +53,7 @@ def main():
         for doc_id in sorted(expected_ids - known_ids):
             print(f"     WARNING #{number}: '{doc_id}' is not the id of any published doc")
 
-        results = store.similarity_search_with_score(QUERY_PREFIX + question, k=max(K_VALUES))
+        results = await search(question, k=max(K_VALUES))
         rank, score = first_useful_hit(results, expected_ids)
         ranks.append(rank)
         top_chunks = results[:APP_K]
@@ -64,7 +64,7 @@ def main():
             misses.append((number, question, expected, top_chunks))
 
         best_doc, best_score = results[0]
-        print(f"{number:>3}  {rank or '-':>4}  {best_score:.3f}  {question[:50]:<50}  {best_doc.metadata.get('id')}")
+        print(f"{number:>3}  {rank or '-':>4}  {best_score:.3f}  {question[:50]:<50}  {best_doc.metadata.get('doc_id')}")
 
     print("\nHIT RATE (a chunk with the answer, from the expected doc, is in the top k)")
     for k in K_VALUES:
@@ -76,14 +76,14 @@ def main():
     if misses:
         print(f"\nMISSES: the top {APP_K} chunks found instead")
         for number, question, expected, top_chunks in misses:
-            found = ", ".join(f"{doc.metadata.get('id')} [{doc.metadata.get('section')}] {score:.2f}"
+            found = ", ".join(f"{doc.metadata.get('doc_id')} [{doc.metadata.get('section')}] {score:.2f}"
                               for doc, score in top_chunks)
             print(f"  #{number} {question}\n      expected: {expected}\n      found:    {found}")
 
     print("\nQUESTIONS TO REFUSE (top score = similarity of the closest chunk)")
     off_topic_scores = []
     for number, question, _behaviour in to_refuse:
-        best_doc, best_score = store.similarity_search_with_score(QUERY_PREFIX + question, k=1)[0]
+        best_doc, best_score = (await search(question, k=1))[0]
         if number in OFF_TOPIC:
             off_topic_scores.append((best_score, number, question))
             kind = "off-topic: MIN_SCORE must block it"
@@ -109,4 +109,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
