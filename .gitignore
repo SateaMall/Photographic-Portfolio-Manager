@@ -31,10 +31,11 @@ frontend/dist
 # backend
 backend/target
 
-# env
+# env: every .env file, in any folder, except the .example templates
 .env
-backend/.env.*
-!backend/.env.*.example
+.env.*
+!.env.example
+!.env.*.example
 
 # uploads / images
 uploads/

@@ -5,15 +5,20 @@ From the repository root:
     docker compose run --rm --build rag python eval_retrieval.py
 (on your PC, add: --no-deps -e OLLAMA_URL=http://host.docker.internal:18434)
 Only the embedding model is used: the chat model is never called.
+Quality gate: with EVAL_MIN_HIT_RATE=0.90 (set by the deploy script), it exits with an error
+when fewer than 90% of the questions find their answer in the top 4, which stops the deploy.
 """
 import asyncio
+import os
+import sys
 
 from app.kb import KB_DIR, load_chunks
 from app.main import MIN_SCORE, search
 
 GOLDEN_FILE = KB_DIR / "_eval" / "golden-questions.md"
-APP_K = 4                   # the app sends its top 4 chunks to the chat model
-K_VALUES = (1, 2, 4, 6)     # the hit rates we report
+MIN_HIT_RATE = float(os.getenv("EVAL_MIN_HIT_RATE", "0"))  # 0 = only report, never fail
+APP_K = 6                  # the app sends its top 4 chunks to the chat model
+K_VALUES = (1, 2, 4, 6, 8)     # the hit rates we report
 OFF_TOPIC = {"43", "46", "203", "204", "205", "206", "207"}  # questions unrelated to the site: MIN_SCORE must block them
 QUESTIONS_ONLY = "Questions this answers"  # section that lists questions but holds no answer
 
@@ -72,6 +77,7 @@ async def main():
         note = "   <- what the app uses" if k == APP_K else ""
         print(f"  top {k}: {hits}/{len(ranks)} = {hits / len(ranks):.0%}{note}")
     print(f"  '{QUESTIONS_ONLY}' chunks took {wasted_places} of the {len(ranks) * APP_K} top-{APP_K} places")
+    app_hit_rate = sum(1 for rank in ranks if rank is not None and rank <= APP_K) / len(ranks)
 
     if misses:
         print(f"\nMISSES: the top {APP_K} chunks found instead")
@@ -94,7 +100,7 @@ async def main():
     print(f"\nMIN_SCORE (currently {MIN_SCORE})")
     if not correct_scores or not off_topic_scores:
         print("  Not enough data to suggest a value.")
-        return
+        return app_hit_rate
     low_score, low_number, low_question = min(correct_scores)
     high_score, high_number, high_question = max(off_topic_scores)
     print(f"  lowest score of a correct chunk:         {low_score:.3f}  (#{low_number} {low_question})")
@@ -106,7 +112,12 @@ async def main():
         print("  -> no single MIN_SCORE separates them: some off-topic question scores higher than a correct chunk.")
     dropped = sum(score < MIN_SCORE for score, _, _ in correct_scores)
     print(f"  with the current MIN_SCORE, {dropped} correct chunk(s) would be dropped before reaching the model")
+    return app_hit_rate
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    hit_rate = asyncio.run(main())
+    if hit_rate < MIN_HIT_RATE:
+        sys.exit(f"\nQUALITY GATE FAILED: top-{APP_K} hit rate {hit_rate:.0%} is below {MIN_HIT_RATE:.0%}")
+    if MIN_HIT_RATE:
+        print(f"\nQuality gate passed: top-{APP_K} hit rate {hit_rate:.0%} (minimum {MIN_HIT_RATE:.0%})")

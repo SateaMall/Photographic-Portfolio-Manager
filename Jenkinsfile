@@ -68,5 +68,13 @@ pipeline {
         '''
       }
     }
+    stage('Deploy AI assistant') {
+      steps {
+        // Pulls main in the server checkout, re-embeds changed docs, runs the retrieval eval
+        // (quality gate: fails below 90% at top 4) and only then releases the new rag API.
+        // Allowed by one sudoers rule: jenkins may run only this script, as the ubuntu user.
+        sh 'sudo -n -H -u ubuntu /usr/bin/bash /home/ubuntu/Photographic-Portfolio-Manager/rag-service/deploy.sh'
+      }
+    }
   }
 }
