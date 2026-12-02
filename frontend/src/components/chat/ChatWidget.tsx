@@ -108,7 +108,7 @@ export function ChatWidget() {
           <header className="chat-widget__header">
             <div>
               <p className="chat-widget__title">LetMeLens assistant</p>
-              <p className="chat-widget__subtitle">LLM Qwen model, based on the LetMeLens documentation</p>
+              <p className="chat-widget__subtitle">Each message is handled on its own</p>
             </div>
             <button type="button" className="chat-widget__close" onClick={close} aria-label="Close the assistant">
               <IoClose aria-hidden="true" />
@@ -118,7 +118,8 @@ export function ChatWidget() {
           <div className="chat-widget__messages" ref={listRef} aria-live="polite">
             {messages.length === 0 && (
               <p className="chat-widget__intro">
-                Ask how to use LetMeLens, or about its creator. Ask question clearly and include details in each message since each one is handled on its own. Answers can contain mistakes.
+                This is a LLM Qwen model, improved with documentations using RAG. 
+                Ask how to use LetMeLens, or about its creator. Answers can contain mistakes.
               </p>
             )}
 

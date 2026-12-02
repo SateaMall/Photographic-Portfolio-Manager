@@ -88,8 +88,7 @@ Important application files:
 - `backend/src/main/java/com/letmelens/backend/controller/`: REST and public site controllers
 - `backend/src/main/resources/application.yml`: shared backend defaults
 - `backend/src/main/resources/application-dev.yml`: H2 dev profile overrides
-- `backend/.env.server.example`: server/local environment template
-- `backend/.env.local.example`: local override template
+- `.env.server.example` (repository root): server/local environment template for the backend
 - `docker-compose.yml` (repository root): local PostgreSQL, plus the AI assistant (Ollama, the `rag` API, its pgvector database `ragdb`, and the `rag-ingest` indexer)
 - `.env.example` (repository root): template for `.env`, the AI assistant's database passwords
 
@@ -117,12 +116,13 @@ Backend uses the Maven wrapper already committed in the repo.
 
 ### 2. Configure backend environment
 
-Create local env files from the examples in `backend/`:
+Create the env file from the example at the repository root:
 
 ```bash
-cp backend/.env.server.example backend/.env.server
-cp backend/.env.local.example backend/.env.local
+cp .env.server.example .env.server
 ```
+
+Optionally, create `.env.local` next to it for machine-specific overrides.
 
 Set the values you need in those files.
 
@@ -138,8 +138,9 @@ Main variables:
 
 Notes:
 
-- `backend/.env.server` and `backend/.env.local` are ignored and should keep real local/server values only.
-- `backend/.env.local` is loaded after `backend/.env.server`, so it is the right place for machine-specific overrides.
+- `.env.server` and `.env.local` (repository root) are ignored and should keep real local/server values only.
+- `.env.local` is loaded after `.env.server`, so it is the right place for machine-specific overrides.
+- Spring finds them whether it runs from the repository root or from `backend/`.
 
 ### 3. Start PostgreSQL
 
@@ -149,7 +150,7 @@ From the repository root:
 docker compose up -d db
 ```
 
-This uses `docker-compose.yml` at the repository root and reads database values from `backend/.env.server`.
+This uses `docker-compose.yml` at the repository root and reads database values from `.env.server`.
 Name the service: a plain `docker compose up -d` would also start the AI assistant's containers.
 
 ### 4. Run the backend

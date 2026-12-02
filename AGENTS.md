@@ -10,10 +10,12 @@
 - `backend/` - Spring Boot 4 / Java 17 REST API.
 - `backend/src/main/resources/application.yml` - shared non-secret backend defaults.
 - `backend/src/main/resources/application-dev.yml` - dev-profile overrides for H2 and local testing.
-- `backend/.env.server` and `backend/.env.local` - ignored environment-specific config.
+- `.env.server` and `.env.local` (repository root) - ignored environment-specific config for the backend; template: `.env.server.example`.
 - `rag-service/` - Python FastAPI AI assistant (RAG over `knowledge-base/`, LangChain + Ollama + pgvector).
 - `docker-compose.yml` (repository root) - local Postgres plus the AI assistant containers; run compose commands from the root and always name the service.
 - `.env` (repository root) - ignored; the AI assistant's database passwords, read automatically by docker compose. Template: `.env.example`.
+- `rag-service/deploy.sh` - server deploy of the AI assistant (pull, build, re-index, retrieval eval as a quality gate, release), run by the Jenkins stage "Deploy AI assistant".
+- Retrieval eval: `docker compose run --rm rag python eval_retrieval.py` from the root; set `EVAL_MIN_HIT_RATE=0.90` to make it fail below 90% at top 4.
 - `storage/` - local photo storage root.
 - Top-level `package.json` is not the main app entry point; use `frontend/package.json` for frontend work.
 
@@ -124,7 +126,7 @@
 - When adding derived fields or storage keys, update persistence and DTO mapping together.
 
 ## Security and Sensitive Data
-- Treat `backend/.env.server`, `backend/.env.local`, and mail/auth settings as sensitive configuration.
+- Treat `.env.server`, `.env.local`, `.env` (all at the repository root), and mail/auth settings as sensitive configuration.
 - Do not duplicate secrets into code comments, docs, tests, or commits.
 - Prefer environment-specific overrides or ignored local config for new secrets.
 - `.env` is intended to remain ignored.

@@ -8,7 +8,7 @@ services:
     container_name: letmelens_db
     restart: unless-stopped
     env_file:
-      - backend/.env.server
+      - .env.server
     ports:
       - "127.0.0.1:5432:5432"
     volumes:

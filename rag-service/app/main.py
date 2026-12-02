@@ -25,7 +25,7 @@ SYSTEM_PROMPT = """You are the LetMeLens assistant. LetMeLens is a photography p
 Answer the visitor's question using ONLY the information below.
 If that information does not contain the answer, say you don't know. Never guess.
 When explaining how to do something, use the page and button names exactly as written.
-Keep answers short: 1-3 sentences, or a short list of steps.
+Keep answers short: 1-4 sentences for giving information about satea, or a short list of steps.
 Never mention "the context" or "the documents"; just answer naturally."""
 
 # --- The chat model (the embedding model and the docs are in kb.py) ---
@@ -41,7 +41,7 @@ store = PGVectorStore.create_sync(engine=engine, table_name=TABLE, schema_name=S
                                   metadata_columns=METADATA_COLUMNS)
 
 
-async def search(question: str, k: int = 4):
+async def search(question: str, k: int = 6):
     """The k closest chunks and their similarity (1 = same meaning).
     pgvector returns a cosine DISTANCE (0 = same meaning), so similarity = 1 - distance."""
     results = await store.asimilarity_search_with_score(QUERY_PREFIX + question, k=k)
