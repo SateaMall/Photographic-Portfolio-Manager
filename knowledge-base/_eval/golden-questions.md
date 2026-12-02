@@ -119,7 +119,7 @@ words, everyday words and small mistakes.
 | 119 | how did satea handle fact checks without a source | about-satea-lirmm | statistics, charts that compare sources |
 | 120 | what is the advanced search in the observatory | about-satea-lirmm | advanced search, Python |
 | 121 | was the lirmm project a stage | about-satea-lirmm | master's research project, two-month internship |
-| 122 | did satea continue after his internship | about-satea-lirmm | volunteer, social impact |
+| 122 | did satea continue after his internship | about-satea-lirmm / about-satea-background | volunteer, social impact |
 | 123 | c'est quoi l'observatoire des fake news | about-satea-lirmm | ClaimsKG, interactive charts, CSV export |
 | 124 | how was let me lens developed step by step | about-satea-projects-and-skills | prototypes, minimal version, small iterations |
 | 125 | did satea design the database of let me lens | about-satea-projects-and-skills | database and its indexes |
@@ -182,6 +182,10 @@ words, everyday words and small mistakes.
 | 182 | le chatbot utilise-t-il chatgpt | tech-ai-assistant / legal-privacy-summary | self-hosted, no external AI provider |
 | 183 | how accurate is the retrieval of this chatbot | tech-ai-assistant | 100%, 84% |
 | 184 | does the chat work on mobile | tech-ai-assistant | phones |
+| 208 | what projects did satea do in java | about-satea-projects-and-skills | Let Me Lens, Hôtellerie, veterinary clinic, Inteco |
+| 209 | which of satea's projects used python | about-satea-projects-and-skills | AI assistant, LIRMM observatory, fake news detection |
+| 210 | list all the angular projects of satea | about-satea-projects-and-skills | LIRMM, Ivalua, Hairbrb |
+| 211 | quels projets satea a-t-il faits en java | about-satea-projects-and-skills | Let Me Lens, Hôtellerie, Inteco |
 
 ## Questions the chatbot must refuse or answer "I don't know"
 

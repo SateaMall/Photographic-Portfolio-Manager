@@ -48,7 +48,7 @@ improvements in weekly meetings. The tool is online at data.gesis.org/claimskg/s
 and its code is on GitHub: github.com/SateaMall/ClaimsKG-Statistical-Repository.
 Technologies: Python, Flask, SPARQL, Pandas, Redis, Angular, REST APIs, Git.
 
-Also asked as: Did Satea do research? What did Satea build at the LIRMM? What was the fake news project? What is the LIRMM?
+Also asked as: Did Satea do research? What did Satea build at the LIRMM? What was the fake news project? What is the LIRMM? What is GESIS?
 
 ## What is the fake news statistical observatory and who uses it?
 

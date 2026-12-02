@@ -60,7 +60,7 @@ and large companies, where a bug quickly blocks their work, so Satea had to reac
 and understand its cause. What Satea says he learned at Ivalua: following a fix from end to end, from
 the analysis of the logs to the release in production.
 
-Also asked as: Did Satea do debugging at Ivalua? Does Satea know SQL Server? How does Satea find the cause of a bug? Did Satea work with banks?
+Also asked as: Did Satea do debugging at Ivalua? Does Satea know SQL Server? How does Satea find the cause of a bug? Did Satea work with banks? Has Satea worked for banking clients?
 
 ## How did Satea AlMallouhi deliver changes to production at Ivalua?
 

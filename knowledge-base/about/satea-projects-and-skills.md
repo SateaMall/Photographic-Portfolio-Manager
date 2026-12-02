@@ -85,8 +85,33 @@ Satea AlMallouhi's technical skills, with where he used them:
 - **DevOps**: Docker, Docker Compose, Nginx, Jenkins CI/CD, GitLab CI (a student project), Git, SVN,
   Linux; notions of Kubernetes and shell scripting.
 - **Other**: REST APIs, OpenAPI, UML, secure development (Codebashing certification).
+- **Learning now**: Ruby, through personal projects (2026), and Azure AI (Microsoft AI-103 training).
 
-Also asked as: What are Satea's skills? Which programming languages does Satea know? Does Satea know Java, Python or DevOps? Does Satea know Kubernetes?
+Also asked as: What are Satea's skills? Which programming languages does Satea know? Does Satea know Java, Python or DevOps? Does Satea know Kubernetes? Does Satea know Ruby? Quelles sont les compétences de Satea ?
+
+## Which of Satea AlMallouhi's projects used Java, Python, Angular, React and his other technologies?
+
+All of Satea AlMallouhi's projects, grouped by technology:
+
+- **Java**: Let Me Lens (Java 17 and Spring Boot back end, since 2025); Hôtellerie, hotel booking REST
+  services in Java Spring (Master's); a veterinary clinic in Java RMI (Master's, 2024); Inteco, an
+  Android app in Java with Firebase (Master's, 2024); Java and Spring Boot courses during his studies.
+- **Spring and Spring Boot**: Let Me Lens (Spring Boot, Spring Security, Hibernate) and Hôtellerie (Spring).
+- **Python**: the Let Me Lens AI assistant (FastAPI, LangChain, Ollama, pgvector); the fake news
+  observatory at the LIRMM (Flask, SPARQL, Pandas, Redis); the fake news detection project in machine
+  learning (scikit-learn, NLTK, Pandas, Hugging Face Transformers).
+- **Angular**: the LIRMM fake news observatory (front end), Ivalua (with C#/.NET) and Hairbrb (Angular 17).
+- **React**: Let Me Lens (React and TypeScript) and Qui est-ce ?, a React and Electron game (Bachelor's, 2022).
+- **C# and .NET**: Ivalua (one year, with Angular and SQL Server).
+- **Databases**: PostgreSQL and pgvector (Let Me Lens and its AI assistant), Microsoft SQL Server (Ivalua),
+  Oracle and PL/SQL (Apple Store data warehouse), MongoDB (Hairbrb), Redis (LIRMM), H2 (Hôtellerie),
+  Firebase Cloud Firestore (Inteco).
+- **PHP and Symfony**: Mastermind (Symfony 6.4) and e-commerce and game projects during his studies.
+- **Kotlin and Android**: Inteco (Java), and Android apps in Kotlin such as a weather app.
+- **Node.js and Express**: Hairbrb (the back end, mainly written by his teammate).
+- **Docker, Nginx and Jenkins**: Let Me Lens and its AI assistant, deployed on a Linux server.
+
+Also asked as: Which projects did Satea do in Java? What did Satea build with Python? Which projects use Angular or React? List Satea's projects by technology. Quels projets Satea a-t-il faits en Java ?
 
 ## What does Satea AlMallouhi want to work on next?
 
