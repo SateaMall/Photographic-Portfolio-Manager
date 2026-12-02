@@ -35,7 +35,6 @@ backend/target
 .env
 backend/.env.*
 !backend/.env.*.example
-!backend/.env.example
 
 # uploads / images
 uploads/

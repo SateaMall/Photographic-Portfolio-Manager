@@ -90,7 +90,8 @@ Important application files:
 - `backend/src/main/resources/application-dev.yml`: H2 dev profile overrides
 - `backend/.env.server.example`: server/local environment template
 - `backend/.env.local.example`: local override template
-- `backend/docker-compose.yml`: PostgreSQL container for local development
+- `docker-compose.yml` (repository root): local PostgreSQL, plus the AI assistant (Ollama, the `rag` API, its pgvector database `ragdb`, and the `rag-ingest` indexer)
+- `.env.example` (repository root): template for `.env`, the AI assistant's database passwords
 
 ## Architecture Notes
 
@@ -142,13 +143,14 @@ Notes:
 
 ### 3. Start PostgreSQL
 
-From `backend/`:
+From the repository root:
 
 ```bash
-docker compose up -d
+docker compose up -d db
 ```
 
-This uses `backend/docker-compose.yml` and reads database values from `backend/.env.server`.
+This uses `docker-compose.yml` at the repository root and reads database values from `backend/.env.server`.
+Name the service: a plain `docker compose up -d` would also start the AI assistant's containers.
 
 ### 4. Run the backend
 

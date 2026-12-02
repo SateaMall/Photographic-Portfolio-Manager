@@ -1,11 +1,14 @@
+# Run every command from the repository root, for example: docker compose up -d --build rag
+# Keep the project name "backend": Docker names the volumes after it (backend_ollama, backend_ragdb-data...).
 name: backend
 services:
+  # Local development only. On the server the site's database runs from /deploy/postgres-compose.yml.
   db:
     image: postgres:16
     container_name: letmelens_db
     restart: unless-stopped
     env_file:
-      - .env.server
+      - backend/.env.server
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
@@ -40,14 +43,14 @@ services:
 
   rag:
     build:
-      context: ..
+      context: .
       dockerfile: rag-service/Dockerfile
     image: letmelens-rag
     container_name: letmelens_rag
     restart: unless-stopped
     environment:
       OLLAMA_URL: "http://ollama:11434"
-      RAG_DB_URL: "postgresql+psycopg://rag_reader:${RAG_READER_PASSWORD:?is missing in backend/.env}@ragdb:5432/rag"
+      RAG_DB_URL: "postgresql+psycopg://rag_reader:${RAG_READER_PASSWORD:?is missing in .env}@ragdb:5432/rag"
     ports:
       - "127.0.0.1:8000:8000"
     depends_on:
@@ -66,7 +69,7 @@ services:
       - .env
     volumes:
       - ragdb-data:/var/lib/postgresql/data
-      - ../rag-service/db/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
+      - ./rag-service/db/init-roles.sh:/docker-entrypoint-initdb.d/init-roles.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -74,17 +77,17 @@ services:
       retries: 20
     mem_limit: 256m
     memswap_limit: 256m
-    
+
   rag-ingest:
     build:
-      context: ..
+      context: .
       dockerfile: rag-service/Dockerfile
     image: letmelens-rag
     profiles: ["tools"]
     command: ["python", "-m", "app.ingest"]
     environment:
       OLLAMA_URL: "http://ollama:11434"
-      RAG_DB_URL: "postgresql+psycopg://rag_indexer:${RAG_INDEXER_PASSWORD:?is missing in backend/.env}@ragdb:5432/rag"
+      RAG_DB_URL: "postgresql+psycopg://rag_indexer:${RAG_INDEXER_PASSWORD:?is missing in .env}@ragdb:5432/rag"
     depends_on:
       ollama:
         condition: service_healthy

@@ -30,9 +30,10 @@ related:
     about-satea-almallouhi,
     about-satea-background,
     about-satea-projects-and-skills,
+    about-satea-volunteering,
   ]
 status: published
-last_updated: 2026-11-25
+last_updated: 2026-12-02
 ---
 
 # Is Satea AlMallouhi a photographer? (Satea's photography and story)
@@ -78,5 +79,7 @@ Also asked as: Does Satea have an Instagram account? How do I follow Satea's pho
 ## Has Satea AlMallouhi won any photography prize?
 
 Yes. Satea AlMallouhi won the **1st regional prize of the CROUS photo contest** (Concours Photo CROUS).
+His photographs have also been exhibited at the **Boutographies** photography festival in Montpellier and
+at the **La Gacilly** photo festival.
 
-Also asked as: Did Satea win a photo contest? Has Satea received any award? What is the CROUS photo prize?
+Also asked as: Did Satea win a photo contest? Has Satea received any award? What is the CROUS photo prize? Has Satea exhibited his photos?

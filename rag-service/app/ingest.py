@@ -1,7 +1,7 @@
 """Indexer: embeds the knowledge base and stores the vectors in pgvector (the ragdb container).
 Only the documents that changed since the last run are embedded again.
 
-Run it whenever the docs change, from backend/:
+Run it whenever the docs change, from the repository root:
     docker compose run --rm --build rag-ingest
 """
 import hashlib

@@ -4,8 +4,8 @@
 #   rag_indexer: owns the schema, creates and fills the tables (used by ingest.py)
 #   rag_reader:  can only read them (used by the API)
 
-: "${RAG_INDEXER_PASSWORD:?is missing in backend/.env}"
-: "${RAG_READER_PASSWORD:?is missing in backend/.env}"
+: "${RAG_INDEXER_PASSWORD:?is missing in .env (repository root)}"
+: "${RAG_READER_PASSWORD:?is missing in .env (repository root)}"
 
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
      -v indexer_password="$RAG_INDEXER_PASSWORD" \
