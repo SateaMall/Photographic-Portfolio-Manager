@@ -1,8 +1,10 @@
 spring:
   config:
     # Keep shared, non-secret defaults in this file.
-    # Real server values come from .env.server/.env.local or the service environment.
-    import: optional:file:.env.server[.properties],optional:file:.env.local[.properties]
+    # Real values come from .env.server and .env.local at the repository root, or from the service environment.
+    # Both paths are listed so Spring finds them whether it runs from the root (IDE) or from backend/ (mvnw).
+    # Later imports win, so .env.local overrides .env.server.
+    import: optional:file:.env.server[.properties],optional:file:../.env.server[.properties],optional:file:.env.local[.properties],optional:file:../.env.local[.properties]
 
   application:
     name: backend
