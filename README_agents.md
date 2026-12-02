@@ -1,22 +1,24 @@
 # Agent Catalog
 
-This folder defines six repo-specific agents that can be used as task handoff templates for agentic coding workflows.
+The repo-specific agents live in `.opencode/agents/`. They are OpenCode subagents: each file sets the
+agent's scope and which commands it may run without asking.
 
 ## Available Agents
 
-- `frontend-feature-agent.md` - frontend UI, routing, API helpers, types, CSS, and validation.
-- `backend-feature-agent.md` - Spring controllers, services, repositories, DTOs, entities, and tests.
-- `api-integration-agent.md` - cross-stack endpoint and DTO coordination.
-- `security-agent.md` - authentication, authorization, uploads, storage, and sensitive-config review.
-- `docs-agent.md` - `AGENTS.md`, READMEs, setup docs, and workflow documentation.
-- `test-agent.md` - backend regression tests, focused test execution, and validation workflow support.
+- `front-end.md` - writes and updates frontend code under `frontend/` only. When a request needs a
+  backend change, it explains the change instead of making it. May run `npm run lint` and
+  `npm run build` without asking.
+- `test-agent.md` - writes and updates tests only, without changing production code. May run
+  `./mvnw test`, `./mvnw -Dtest=... test` and the same `mvn` commands without asking.
+
+Both agents ask before editing files or running any other command, and cannot fetch web pages.
 
 ## Suggested Usage
 
 - Give each agent a narrow task and the acceptance criteria.
-- Keep tasks within the agent's listed scope and allowed paths.
-- Require the validation commands listed in each file unless the task is documentation-only.
-- Use the handoff section to pass findings to another agent when a task crosses boundaries.
+- Keep tasks within the agent's scope: frontend-only for `front-end`, tests-only for `test-agent`.
+- Require the validation commands allowed in each file unless the task is documentation-only.
+- When a task crosses that scope, finish the in-scope part and describe the rest for the next agent.
 
 ## Common Rules
 

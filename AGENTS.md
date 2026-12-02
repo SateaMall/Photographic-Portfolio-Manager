@@ -54,7 +54,7 @@
 - If a command cannot run, explain why and give the exact follow-up command.
 
 ## Current Testing Reality
-- Backend currently has only a minimal Spring context test in `backend/src/test/java/com/AlexiSatea/backend/BackendApplicationTests.java`.
+- Backend tests live in `backend/src/test/java/com/letmelens/backend/`: `BackendApplicationTests` (Spring context), `controller/PublicSiteControllerTest` (sitemap) and `register/LocalStorageServiceTest` (file storage). Coverage is still thin.
 - Frontend currently has zero automated tests, so do not claim strong coverage.
 
 ## Architecture Notes
@@ -62,11 +62,12 @@
 - Frontend data fetching lives mostly in `frontend/src/api/*.ts` through `httpJson` in `frontend/src/api/http.ts`.
 - Shared frontend API types live in `frontend/src/types/types.ts`.
 - Backend follows controller -> service -> repository, with DTO records and static `from(...)` mappers.
-- Controllers live under `backend/src/main/java/com/AlexiSatea/backend/controller`.
+- Backend code lives in the `com.letmelens.backend` package; controllers are under `backend/src/main/java/com/letmelens/backend/controller`.
 
-## Important Routing Caveat
-- Most management controllers are mounted under `/api/manage/...`.
-- `SecurityConfig` currently protects `/api/admin/**`, so manage-route security may not fully line up with controller paths.
+## Security Routing Notes
+- Management controllers are mounted under `/api/manage/...`; `SecurityConfig` requires authentication for `/api/manage/**`, and services check ownership through `CurrentUserService` and `AccessService`.
+- `GET`/`HEAD` on `/api/public/**` and everything under `/api/auth/**` are open.
+- `AdminController` is mounted at `/api/admin/` (only `GET /api/admin/countries` today). `SecurityConfig` has no rule for `/api/admin/**` and no `anyRequest()` fallback, so add an explicit rule before adding admin endpoints.
 - Verify the intended namespace before changing auth or admin flows.
 
 ## Frontend Style
@@ -114,9 +115,9 @@
 
 ## Backend Validation and Errors
 - The codebase commonly throws `IllegalArgumentException` for validation failures and `AccessDeniedException` for authorization failures.
-- There is no global `@ControllerAdvice` yet.
+- `controller/ApiExceptionHandler` (`@RestControllerAdvice`) turns exceptions into a JSON body `{"message": ...}` with a status: `IllegalArgumentException` and `DataIntegrityViolationException` 400, `BadCredentialsException`/`AuthenticationException` 401, `AccessDeniedException`/`DisabledException` 403, upload too large 413, too many code or reset requests 429, mail failures 503.
 - Prefer consistent service-level validation over controller-level ad hoc checks.
-- If you introduce broader exception handling, do it centrally rather than sprinkling `try/catch` blocks through controllers.
+- Add new exception mappings in `ApiExceptionHandler` rather than sprinkling `try/catch` blocks through controllers.
 - Keep error messages clear because clients often surface them directly.
 
 ## Persistence and Domain Model
@@ -139,9 +140,8 @@
 - If you add commands, scripts, or new repo rules, update this file in the same change.
 
 ## Repo Agent Catalog
-- Reusable agent definitions live in `.agents/`.
-- Start with `.agents/README.md`, then use the matching role file for the task.
-- Available roles: `frontend-feature-agent`, `backend-feature-agent`, `api-integration-agent`, `security-agent`, `docs-agent`, and `test-agent`.
+- Reusable agent definitions (OpenCode subagents) live in `.opencode/agents/`; `README_agents.md` describes them.
+- Available agents: `front-end` (frontend code under `frontend/` only) and `test-agent` (tests only, no production code).
 - Keep task handoffs narrow: frontend-only, backend-only, cross-stack, security review, or documentation.
 
 ## Good Defaults For Agents
@@ -151,5 +151,5 @@
 
 ## Project Clarity
 - Yes, the project structure is clear enough to work effectively.
-- The main gaps are inconsistent formatting, sparse tests, and the manage/admin route-security mismatch.
+- The main gaps are inconsistent formatting, sparse tests, and the missing security rule for `/api/admin/**`.
 - Prioritize correctness and minimal-risk improvements over cosmetic cleanup.
