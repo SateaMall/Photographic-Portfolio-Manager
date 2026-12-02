@@ -17,7 +17,7 @@ from app.main import MIN_SCORE, search
 
 GOLDEN_FILE = KB_DIR / "_eval" / "golden-questions.md"
 MIN_HIT_RATE = float(os.getenv("EVAL_MIN_HIT_RATE", "0"))  # 0 = only report, never fail
-APP_K = 6                  # the app sends its top 4 chunks to the chat model
+APP_K = 6                  # the app sends its top 6 chunks to the chat model
 K_VALUES = (1, 2, 4, 6, 8)     # the hit rates we report
 OFF_TOPIC = {"43", "46", "203", "204", "205", "206", "207"}  # questions unrelated to the site: MIN_SCORE must block them
 QUESTIONS_ONLY = "Questions this answers"  # section that lists questions but holds no answer

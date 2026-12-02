@@ -65,7 +65,7 @@ words, everyday words and small mistakes.
 | 62 | what was redis used for in the lirmm project | about-satea-lirmm | Redis cache, paginated client, volume |
 | 63 | explain how the assistant answers me | tech-ai-assistant | RAG, Qwen, Ollama, pgvector |
 | 64 | are you openai or chatgpt | tech-ai-assistant / legal-privacy-summary | self-hosted, no external AI provider |
-| 65 | can i trust the answers of this bot | tech-ai-assistant | 51 questions, says it does not know |
+| 65 | can i trust the answers of this bot | tech-ai-assistant | 211 questions, does not know |
 | 66 | any ML experience? | about-satea-data-ai-projects | fake news, scikit-learn, 7 classifiers |
 | 67 | what score did the fake news classifier get | about-satea-data-ai-projects | 77.9%, SVM, TF-IDF |
 | 68 | has satea built a datawarehouse | about-satea-data-ai-projects | Oracle, star schema, ROLLUP, CUBE |
@@ -175,12 +175,12 @@ words, everyday words and small mistakes.
 | 175 | which embedding model is used | tech-ai-assistant | Qwen3-Embedding |
 | 176 | where are the vectors stored | tech-ai-assistant | PostgreSQL with pgvector |
 | 177 | does the bot use a gpu | tech-ai-assistant | without a GPU |
-| 178 | how many passages does the assistant read | tech-ai-assistant | 4 closest passages |
+| 178 | how many passages does the assistant read | tech-ai-assistant | 6 closest passages |
 | 179 | what happens if the bot doesn't find an answer | tech-ai-assistant | does not know |
 | 180 | who built this chatbot | tech-ai-assistant | Satea AlMallouhi, November 2026 |
 | 181 | how many docker services run the assistant | tech-ai-assistant | four Docker Compose services |
 | 182 | le chatbot utilise-t-il chatgpt | tech-ai-assistant / legal-privacy-summary | self-hosted, no external AI provider |
-| 183 | how accurate is the retrieval of this chatbot | tech-ai-assistant | 100%, 84% |
+| 183 | how accurate is the retrieval of this chatbot | tech-ai-assistant | 99%, 85% |
 | 184 | does the chat work on mobile | tech-ai-assistant | phones |
 | 208 | what projects did satea do in java | about-satea-projects-and-skills | Let Me Lens, Hôtellerie, veterinary clinic, Inteco |
 | 209 | which of satea's projects used python | about-satea-projects-and-skills | AI assistant, LIRMM observatory, fake news detection |

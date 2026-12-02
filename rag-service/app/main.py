@@ -11,6 +11,8 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.kb import METADATA_COLUMNS, OLLAMA_URL, SCHEMA, TABLE, embeddings
+from fastapi.middleware.cors import CORSMiddleware
+
 
 # --- Settings: environment variables, with defaults that work on your PC ---
 DB_URL = os.environ["RAG_DB_URL"]  # the rag_reader account: can only read the vectors written by ingest.py
@@ -50,6 +52,12 @@ async def search(question: str, k: int = 6):
 # --- The API ---
 app = FastAPI(title="LetMeLens assistant")
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://sateamall.github.io", "http://localhost:4321"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=500)
