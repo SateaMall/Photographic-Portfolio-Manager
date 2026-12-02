@@ -28,12 +28,18 @@ keywords:
 related:
   [
     about-satea-background,
+    about-satea-ivalua,
+    about-satea-lirmm,
     about-satea-projects-and-skills,
+    about-satea-data-ai-projects,
+    about-satea-student-projects,
     about-satea-photography,
+    about-satea-volunteering,
     tech-stack-and-architecture,
+    tech-ai-assistant,
   ]
 status: published
-last_updated: 2026-11-25
+last_updated: 2026-12-02
 ---
 
 # Who is Satea AlMallouhi, the creator of Let Me Lens?
@@ -49,11 +55,13 @@ Also asked as: Who made this website? Who is the developer of Let Me Lens? Who i
 
 ## Who is Satea AlMallouhi in short?
 
-Satea AlMallouhi is a full-stack software engineer and a photographer from Homs, Syria, now he is based in
+Satea AlMallouhi is a full-stack software engineer and a photographer from Homs, Syria, now based in
 Montpellier, France. Satea holds a Master's degree in Software Engineering (Data & AI) from the
 University of Montpellier, worked as a software engineer at Ivalua and as a developer at the LIRMM
 research laboratory (CNRS), and won the 1st regional prize of the CROUS photo contest. Satea created
-Let Me Lens to give photographers, especially emerging ones, a free portfolio.
+Let Me Lens to give photographers, especially emerging ones, a free portfolio, and built its AI
+assistant, the chatbot of the site. He is open to work as a software engineer, with AI roles as his
+first choice.
 
 Also asked as: Who is Satea AlMallouhi? Tell me about the creator of the site. Is the developer also a photographer? Where is Satea from?
 
