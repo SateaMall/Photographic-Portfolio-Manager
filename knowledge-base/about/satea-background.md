@@ -67,7 +67,7 @@ engineer at Ivalua (2024 to 2025), six months as a full-stack developer at the L
 (CNRS, 2024), and Let Me Lens, which he has designed, built and run on his own since December 2025,
 including its self-hosted AI assistant. Satea speaks French (C2), English (C1) and Arabic (native).
 
-Also asked as: What is Satea's background or parcours? Tell me about Satea's career. What is Satea's profile as an engineer? Is Satea junior or senior?
+Also asked as: What is Satea's background or parcours? Tell me about Satea's career. What is Satea's profile as an engineer? Is Satea junior or senior? Can I see a summary of Satea's CV?
 
 ## Where has Satea AlMallouhi worked?
 

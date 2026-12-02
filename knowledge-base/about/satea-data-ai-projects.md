@@ -68,7 +68,7 @@ Instead of training a single model, Satea AlMallouhi's team built a systematic b
 
 The results were exported to tables, then compared in charts (box plots, minimum, maximum and average).
 
-Also asked as: Which models did Satea use? Does Satea know scikit-learn? How was the text prepared for the models?
+Also asked as: Which models did Satea use? Does Satea know scikit-learn? How was the text prepared for the models? Did Satea use Hugging Face?
 
 ## What were the results of Satea AlMallouhi's fake news detection project?
 
@@ -105,7 +105,7 @@ data. The team first analysed the company's needs and chose two activities to tr
 
 The shared dimensions are Oracle views, and the date key is an integer for faster joins.
 
-Also asked as: Does Satea know data warehousing? Has Satea designed a star schema? What is the Apple data warehouse project?
+Also asked as: Does Satea know data warehousing? Has Satea designed a star schema? What is the Apple data warehouse project? What is a semi-additive measure?
 
 ## Which SQL and analytics work did Satea AlMallouhi do in the data warehouse project?
 
