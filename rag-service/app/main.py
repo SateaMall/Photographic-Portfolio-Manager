@@ -43,7 +43,7 @@ store = PGVectorStore.create_sync(engine=engine, table_name=TABLE, schema_name=S
                                   metadata_columns=METADATA_COLUMNS)
 
 
-async def search(question: str, k: int = 6):
+async def search(question: str, k: int = 5):
     """The k closest chunks and their similarity (1 = same meaning).
     pgvector returns a cosine DISTANCE (0 = same meaning), so similarity = 1 - distance."""
     results = await store.asimilarity_search_with_score(QUERY_PREFIX + question, k=k)
