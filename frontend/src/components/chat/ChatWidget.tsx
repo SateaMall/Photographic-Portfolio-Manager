@@ -1,11 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactNode, SubmitEvent } from "react";
-import { IoChatbubbleEllipsesOutline, IoClose, IoSend, IoStop } from "react-icons/io5";
+import { IoChatbubbleEllipsesOutline, IoClose, IoSend, IoSparkles, IoStop } from "react-icons/io5";
 
 import { streamChat } from "../../api/chat";
 import "./ChatWidget.css";
 
 const MAX_QUESTION_LENGTH = 500; // same limit as rag-service
+
+// Shown when the panel is empty; a click asks the question right away.
+const SUGGESTED_QUESTIONS = [
+  "What image formats are accepted?",
+  "What is the maximum photo size?",
+  "Is my photo deleted if I remove it from an album?",
+];
 
 type ChatMessage = {
   id: number;
@@ -51,9 +58,13 @@ export function ChatWidget() {
     setMessages((current) => current.map((message) => (message.id === id ? change(message) : message)));
   }
 
-  async function ask(event: SubmitEvent<HTMLFormElement>) {
+  function submitQuestion(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    const text = question.trim();
+    void ask(question);
+  }
+
+  async function ask(rawText: string) {
+    const text = rawText.trim();
     if (!text || busy) return;
 
     const questionId = nextIdRef.current++;
@@ -106,9 +117,12 @@ export function ChatWidget() {
       {open && (
         <section className="chat-widget__panel" role="dialog" aria-label="LetMeLens assistant" onKeyDown={closeOnEscape}>
           <header className="chat-widget__header">
-            <div>
-              <p className="chat-widget__title">LetMeLens assistant</p>
-              <p className="chat-widget__subtitle">Each message is handled on its own</p>
+            <span className="chat-widget__avatar" aria-hidden="true">
+              <IoSparkles />
+            </span>
+            <div className="chat-widget__heading">
+              <p className="chat-widget__eyebrow">Let Me Lens</p>
+              <p className="chat-widget__title">Assistant</p>
             </div>
             <button type="button" className="chat-widget__close" onClick={close} aria-label="Close the assistant">
               <IoClose aria-hidden="true" />
@@ -117,10 +131,23 @@ export function ChatWidget() {
 
           <div className="chat-widget__messages" ref={listRef} aria-live="polite">
             {messages.length === 0 && (
-              <p className="chat-widget__intro">
-                This is a LLM Qwen model, improved with documentations using RAG. 
-                Ask how to use LetMeLens, or about its creator. Answers can contain mistakes.
-              </p>
+              <div className="chat-widget__welcome">
+                <p className="chat-widget__intro">
+                  Hi! I'm a Qwen language model that answers from the Let Me Lens documentation (RAG). Ask how
+                  to use the site, or about its creator. Each message is handled on its own, and answers can
+                  contain mistakes.
+                </p>
+                <p className="chat-widget__suggestions-label">Try asking</p>
+                <ul className="chat-widget__suggestions">
+                  {SUGGESTED_QUESTIONS.map((suggestion) => (
+                    <li key={suggestion}>
+                      <button type="button" className="chat-widget__suggestion" onClick={() => void ask(suggestion)}>
+                        {suggestion}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
 
             {messages.map((message) => (
@@ -140,7 +167,7 @@ export function ChatWidget() {
             ))}
           </div>
 
-          <form className="chat-widget__form" onSubmit={ask}>
+          <form className="chat-widget__form" onSubmit={submitQuestion}>
             <label htmlFor="chat-widget-question" className="visually-hidden">
               Your question
             </label>
