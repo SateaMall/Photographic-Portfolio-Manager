@@ -24,6 +24,11 @@ keywords:
     years of experience,
     junior,
     certifications,
+    ivalua certification,
+    ivalua academy,
+    first aid,
+    sst,
+    red cross,
     training,
     azure,
     languages,
@@ -52,7 +57,7 @@ related:
     about-satea-volunteering,
   ]
 status: published
-last_updated: 2026-12-02
+last_updated: 2026-12-05
 ---
 
 # What is Satea AlMallouhi's background (education, experience, job search)?
@@ -101,13 +106,19 @@ Also asked as: Where did Satea study? What degree does Satea have? Which univers
 
 ## Which certifications and training does Satea AlMallouhi have?
 
+- **2025: Ivalua Academy certifications L1, L2 Administration, L2 Tech and RPM**, on the
+  administration and configuration of the Ivalua Source-to-Pay platform, earned during his year at
+  Ivalua.
 - **2025: Codebashing certification in secure development and vulnerability management**, focused on
   secure .NET development.
 - **Since October 2026, in progress: Microsoft AI-103 training**, on building AI applications and AI
   agents on Azure.
+- **2025: workplace safety training with the Croix-Rouge française (French Red Cross)**:
+  Sauveteur Secouriste du Travail (SST, workplace first aid), fire extinguisher use and evacuation
+  officer.
 - Satea AlMallouhi also learns Ruby through personal projects (2026).
 
-Also asked as: Does Satea have certifications? Is Satea following any training? Does Satea know Azure AI? Is Satea trained in security?
+Also asked as: Does Satea have certifications? Is Satea following any training? Does Satea know Azure AI? Is Satea trained in security? Is Satea Ivalua certified? Does Satea know Ivalua administration? Does Satea have first aid training?
 
 ## Which languages does Satea AlMallouhi speak?
 

@@ -29,10 +29,12 @@ keywords:
     hypercare,
     previous job,
     work experience,
+    ivalua certification,
+    ivalua academy,
   ]
 related: [about-satea-background, about-satea-lirmm, about-satea-projects-and-skills]
 status: published
-last_updated: 2026-12-02
+last_updated: 2026-12-05
 ---
 
 # What did Satea AlMallouhi do at Ivalua?
@@ -47,8 +49,10 @@ changes, investigated and fixed application **incidents**, and led a major **ver
 the accounts. Satea worked in French and English with clients and partners, in an agile team where
 colleagues help each other, and he also helped colleagues on their own accounts.
 Technologies: C#/.NET, Angular, Microsoft SQL Server, SVN.
+During this year, Satea earned the Ivalua Academy certifications L1, L2 Administration, L2 Tech and
+RPM, on the administration and configuration of the Ivalua Source-to-Pay platform.
 
-Also asked as: What was Satea's role at Ivalua? Where did Satea work before? What professional experience does Satea have? What is Ivalua?
+Also asked as: What was Satea's role at Ivalua? Where did Satea work before? What professional experience does Satea have? What is Ivalua? Is Satea Ivalua certified?
 
 ## How did Satea AlMallouhi investigate and fix incidents at Ivalua?
 

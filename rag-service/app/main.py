@@ -11,6 +11,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.kb import METADATA_COLUMNS, OLLAMA_URL, SCHEMA, TABLE, embeddings
+from app.language import language_rule
 from fastapi.middleware.cors import CORSMiddleware
 
 
@@ -87,7 +88,7 @@ async def stream_answer(question: str, hits):
     context = "\n\n".join(doc.page_content for doc, _ in hits)
     messages = [
         ("system", SYSTEM_PROMPT),
-        ("human", f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer in the language of the question."),
+        ("human", f"Context:\n{context}\n\nQuestion: {question}\n\n{language_rule(question)}"),
     ]
     try:
         async for piece in llm.astream(messages):

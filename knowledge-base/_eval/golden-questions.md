@@ -91,7 +91,7 @@ words, everyday words and small mistakes.
 | 91 | would satea move to paris for a job | about-satea-background | anywhere in France |
 | 92 | could satea work abroad | about-satea-background | European Union, English-speaking role |
 | 93 | est-ce que satea cherche un emploi | about-satea-background | software engineer, AI, LinkedIn |
-| 94 | what certifications does the developer hold | about-satea-background | Codebashing, AI-103 |
+| 94 | what certifications does the developer hold | about-satea-background | Codebashing, AI-103, Ivalua |
 | 95 | is satea learning azure | about-satea-background | AI-103, Azure |
 | 96 | does satea know ruby | about-satea-background | Ruby |
 | 97 | give me 3 reasons to hire satea | about-satea-background | initiative, production, SPARQL |
@@ -186,6 +186,8 @@ words, everyday words and small mistakes.
 | 209 | which of satea's projects used python | about-satea-projects-and-skills | AI assistant, LIRMM observatory, fake news detection |
 | 210 | list all the angular projects of satea | about-satea-projects-and-skills | LIRMM, Ivalua, Hairbrb |
 | 211 | quels projets satea a-t-il faits en java | about-satea-projects-and-skills | Let Me Lens, Hôtellerie, Inteco |
+| 212 | is satea ivalua certified | about-satea-ivalua / about-satea-background | L1, L2, RPM |
+| 213 | does satea have first aid training | about-satea-background | SST, first aid |
 
 ## Questions the chatbot must refuse or answer "I don't know"
 
