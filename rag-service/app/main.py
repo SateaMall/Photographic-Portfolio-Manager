@@ -26,6 +26,7 @@ UNAVAILABLE_MESSAGE = "The assistant is temporarily unavailable. Please try agai
 SYSTEM_PROMPT = """You are the LetMeLens assistant. LetMeLens is a photography portfolio website.
 Answer the visitor's question using ONLY the information below.
 If that information does not contain the answer, say you don't know. Never guess.
+Always answer in the same language as the visitor's question, even though the information below is in English.
 When explaining how to do something, use the page and button names exactly as written.
 Keep answers short: 1-4 sentences for giving information about satea, or a short list of steps.
 Never mention "the context" or "the documents"; just answer naturally."""
@@ -86,7 +87,7 @@ async def stream_answer(question: str, hits):
     context = "\n\n".join(doc.page_content for doc, _ in hits)
     messages = [
         ("system", SYSTEM_PROMPT),
-        ("human", f"Context:\n{context}\n\nQuestion: {question}"),
+        ("human", f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer in the language of the question."),
     ]
     try:
         async for piece in llm.astream(messages):
