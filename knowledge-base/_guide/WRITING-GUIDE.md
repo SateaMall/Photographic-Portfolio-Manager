@@ -91,5 +91,6 @@ last_updated: 2026-11-25          # date the content was last checked against th
 - When a label, limit or flow changes in the code, update the matching file in the same change and
   bump `last_updated`.
 - One fact lives in one place. Link to it with `related` instead of copying it.
-- Public information only: no secrets, no server settings, no security internals, no private data
-  about Satea beyond what Satea approved.
+- Public information only: no secrets, no server settings, no security internals, no private data.
+- This chatbot is about Let Me Lens only. About Satea, keep to the general information and links in
+  `about/satea-almallouhi.md`: career, studies, skills and projects belong to Satea's own portfolio.

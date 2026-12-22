@@ -28,8 +28,8 @@ photographers, especially emerging ones who might hesitate because of the cost o
 
 ## Who made Let Me Lens?
 Let Me Lens was designed and built by **Satea AlMallouhi** (written "Satea ALMALLOUHI" in the site
-footer), a full-stack software engineer and photographer from Homs, Syria, based in Montpellier,
-France. Satea's own portfolio, at `letmelens.com/satea-almallouhi`, is the example gallery that the
+footer), a software engineer and photographer based in Montpellier, France. Satea's own portfolio, at
+`letmelens.com/satea-almallouhi`, is the example gallery that the
 **Exemple** and **Example** buttons open. Satea's contacts: LinkedIn linkedin.com/in/satea-almallouhi
 (preferred for recruiters), Instagram @satea_almallouhi, email sate3.mallouhi@live.com.
 

@@ -1,6 +1,6 @@
 ---
 id: tech-ai-assistant
-title: How does the Let Me Lens AI assistant work? (the chatbot built by Satea AlMallouhi)
+title: How does the Let Me Lens AI assistant work?
 audience: everyone
 category: tech
 screen: ""
@@ -29,18 +29,18 @@ keywords:
     evaluation,
     self-hosted,
   ]
-related: [tech-stack-and-architecture, legal-privacy-summary, about-satea-projects-and-skills]
+related: [tech-stack-and-architecture, legal-privacy-summary]
 status: published
-last_updated: 2026-12-02
+last_updated: 2026-12-22
 ---
 
-# How does the Let Me Lens AI assistant work? (the chatbot built by Satea AlMallouhi)
+# How does the Let Me Lens AI assistant work?
 
 ## What is the Let Me Lens assistant and who built it?
 
 The Let Me Lens assistant is the chatbot of the website. Satea AlMallouhi, the creator of Let Me Lens,
-designed and deployed it in November 2026. It answers visitors' questions about how to use Let Me Lens
-and about Satea, using a knowledge base that Satea wrote in Markdown. It is a **RAG** chatbot
+designed and deployed it in November 2026. It answers visitors' questions about Let Me Lens,
+using a knowledge base written in Markdown. It is a **RAG** chatbot
 (retrieval-augmented generation): it first finds the passages of the knowledge base that match the
 question, then a language model writes the answer from those passages only. The assistant is
 **self-hosted**: the models run on the Let Me Lens server, with no external AI provider. When no passage
@@ -50,11 +50,11 @@ Also asked as: Who made this chatbot? Is this assistant ChatGPT? What AI is answ
 
 ## How does the Let Me Lens assistant find its answers?
 
-The Let Me Lens assistant built by Satea AlMallouhi works in two steps:
+The Let Me Lens assistant works in two steps:
 
 1. **Search**: the knowledge base is cut into passages along its headings, and each passage is turned
    into a vector by the **Qwen3-Embedding** model. The vectors are stored in **PostgreSQL with pgvector**.
-   The question is turned into a vector the same way, and the 6 closest passages are found in about 0.2
+   The question is turned into a vector the same way, and the 4 closest passages are found in about 0.2
    seconds. Passages that are not close enough are ignored.
 2. **Answer**: a small **Qwen 2B** language model, run by **Ollama** on a server without a GPU, writes a
    short answer from those passages.
@@ -67,15 +67,13 @@ Also asked as: How does the chatbot work technically? Which language model does 
 
 ## How was the Let Me Lens assistant tested?
 
-Satea AlMallouhi measures the quality of the assistant's search with an evaluation set of **211
-questions** written the way visitors type them, in English and French: **179 questions** it must
-answer, and 32 it must refuse or decline (personal data, attempts to change its instructions, invented
-features, off-topic requests). A script runs them against the real index. In December 2026, the right
-passage was among the 6 passages sent to the model for **99% of the questions** (98% within the first
-4), and was the very first passage for **85%** of them. The same evaluation runs automatically before
-each release of the assistant: if fewer than 90% of the questions find their answer, the new version is
-not deployed. Satea used these measures to tune the search instruction, the structure of the knowledge
-base and the relevance threshold.
+The quality of the Let Me Lens assistant's search is measured with an evaluation set of **92
+questions** written the way visitors type them, in English and French: **74 questions** it must
+answer, and 18 it must refuse or decline (personal data, attempts to change its instructions, invented
+features, off-topic requests). A script runs them against the real index, automatically before each
+release of the assistant: if the right passage is among the 4 passages sent to the model for fewer than
+**90% of the questions**, the new version is not deployed. The answers are still generated
+automatically and can contain mistakes.
 
 Also asked as: Is the chatbot reliable? How was the assistant evaluated? Can the assistant make things up?
 
@@ -84,7 +82,7 @@ Also asked as: Is the chatbot reliable? How was the assistant evaluated? Can the
 The Let Me Lens assistant runs as **four Docker Compose services** on the Let Me Lens server: the model
 server (Ollama), the chat API (FastAPI), the vector database (PostgreSQL with pgvector) and the indexing
 job. It sits behind the Nginx web server, which streams the answers without delay and limits the number
-of requests. Satea AlMallouhi released it behind a feature flag, so it could be switched on without a new
+of requests. It was released behind a feature flag, so it could be switched on without a new
 version of the site, and it works on phones as well as computers. Each push to the main branch starts a
 Jenkins pipeline that rebuilds the assistant, re-embeds only the documents that changed, runs the
 evaluation as a quality gate, and releases the new version only if it passes.

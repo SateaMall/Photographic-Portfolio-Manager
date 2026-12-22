@@ -16,6 +16,6 @@ Read `_guide/WRITING-GUIDE.md` before adding or editing a file.
 | `faq/` | Short answers and troubleshooting with exact error messages | Yes |
 | `legal/` | Plain-language summary of the Privacy Notice | Yes |
 | `tech/` | Public-level description of how the site is built | Yes |
-| `about/` | Satea AlMallouhi, the creator | Only files with `status: published` |
+| `about/` | Who created Let Me Lens, their gallery and contacts (one short file) | Yes |
 | `_eval/` | Test questions with the file that should answer each one | No |
 | `_guide/` | Writing rules | No |

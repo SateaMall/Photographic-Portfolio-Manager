@@ -13,12 +13,12 @@ import os
 import sys
 
 from app.kb import KB_DIR, load_chunks
-from app.main import MIN_SCORE, search
+from app.main import MIN_SCORE, TOP_K, search
 
 GOLDEN_FILE = KB_DIR / "_eval" / "golden-questions.md"
 MIN_HIT_RATE = float(os.getenv("EVAL_MIN_HIT_RATE", "0"))  # 0 = only report, never fail
-APP_K = 5                  # the app sends its top k chunks to the chat model
-K_VALUES = (1, 2, 4, 5, 6, 8)     # the hit rates we report
+APP_K = TOP_K              # the app sends its top k chunks to the chat model
+K_VALUES = (1, 2, 4, 6, 8)  # the hit rates we report
 OFF_TOPIC = {"43", "46", "203", "204", "205", "206", "207"}  # questions unrelated to the site: MIN_SCORE must block them
 QUESTIONS_ONLY = "Questions this answers"  # section that lists questions but holds no answer
 

@@ -134,8 +134,7 @@ export function ChatWidget() {
               <div className="chat-widget__welcome">
                 <p className="chat-widget__intro">
                   Hi! I'm a Qwen language model that answers from the Let Me Lens documentation (RAG). Ask how
-                  to use the site, or about its creator. Each message is handled on its own, and answers can
-                  contain mistakes.
+                  to use the site. Each message is handled on its own, and answers can contain mistakes.
                 </p>
                 <p className="chat-widget__suggestions-label">Try asking</p>
                 <ul className="chat-widget__suggestions">

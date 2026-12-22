@@ -44,7 +44,7 @@ Clicking a photo opens it in a viewer over the page, with arrows to move through
 
 ### AI assistant
 
-A chat button on every page opens the letMeLens assistant. It answers questions about using the site and about its creator, streams the answer word by word, and says it does not know rather than guessing.
+A chat button on every page opens the letMeLens assistant. It answers questions about the site, streams the answer word by word, and says it does not know rather than guessing.
 
 ![The letMeLens assistant answering questions over a public gallery](public/images/letmelens-assistant.png)
 
@@ -109,7 +109,7 @@ Owners sign in with email and password or with Google, then manage everything fr
 
 ### Engineering
 
-- Self-hosted RAG assistant with a retrieval evaluation set of 211 questions, used as a release gate
+- Self-hosted RAG assistant with a retrieval evaluation set of 92 questions, used as a release gate
 - OpenAPI documentation (Swagger UI) and Postman collections for the REST API
 - Jenkins pipeline that builds, lints, deploys and verifies the site and the assistant on every push to `main`
 
@@ -257,7 +257,7 @@ During development, Vite proxies `/api/chat` to the assistant on `http://localho
 
 The assistant is a RAG chatbot (retrieval-augmented generation):
 
-1. **Search**: the knowledge base is cut into passages along its headings, each passage is turned into a vector, and the 6 passages closest to the question are found in pgvector. Passages that are not close enough are ignored.
+1. **Search**: the knowledge base is cut into passages along its headings, each passage is turned into a vector, and the 4 passages closest to the question are found in pgvector. Passages that are not close enough are ignored.
 2. **Answer**: a small Qwen model, run by Ollama without a GPU, writes a short answer from those passages only. The answer is streamed to the chat widget as NDJSON, and the widget has a **Stop** button.
 
 It runs as four Docker Compose services: `ollama`, `rag` (the chat API), `ragdb` (pgvector) and `rag-ingest` (the indexer). The widget is on in development; a production build shows it only when built with `VITE_CHAT_ENABLED=true`.
@@ -279,7 +279,7 @@ The chat API then listens on `http://localhost:8000` (`/health` and `/api/chat`)
 
 ### Retrieval evaluation
 
-`knowledge-base/_eval/` holds 211 questions written the way visitors type them, in English and French: 179 the assistant must answer and 32 it must refuse (personal data, prompt injection, invented features, off-topic). In December 2026 the right passage was among the 6 sent to the model for 99% of the questions (98% within the first 4) and first for 85%.
+`knowledge-base/_eval/` holds 92 questions written the way visitors type them, in English and French: 74 the assistant must answer and 18 it must refuse (personal data, prompt injection, invented features, off-topic). The evaluation reports how often the right passage is among the 4 sent to the model.
 
 ```bash
 docker compose run --rm rag python eval_retrieval.py

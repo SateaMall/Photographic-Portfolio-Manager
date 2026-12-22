@@ -18,18 +18,21 @@ from fastapi.middleware.cors import CORSMiddleware
 # --- Settings: environment variables, with defaults that work on your PC ---
 DB_URL = os.environ["RAG_DB_URL"]  # the rag_reader account: can only read the vectors written by ingest.py
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.3"))
+TOP_K = 4  # chunks sent to the chat model (eval_retrieval.py measures the same number)
 BATCH_SIZE = 8
 QUERY_PREFIX = ("Instruct: Given a user's question, retrieve the help passage "
                 "that answers it\nQuery: ")
 FALLBACK_MESSAGE = ("Sorry, I don't have information about that yet. "
-                    "I can answer questions about LetMeLens features and its creator.")
+                    "I can only answer questions about LetMeLens.")
 UNAVAILABLE_MESSAGE = "The assistant is temporarily unavailable. Please try again in a moment."
 SYSTEM_PROMPT = """You are the LetMeLens assistant. LetMeLens is a photography portfolio website.
+You only answer questions about LetMeLens. For questions about the career, studies, skills or projects of its creator,
+Satea AlMallouhi, say that you only cover LetMeLens and give the link to Satea's portfolio: sateamall.github.io.
 Answer the visitor's question using ONLY the information below.
 If that information does not contain the answer, say you don't know. Never guess.
 Always answer in the same language as the visitor's question, even though the information below is in English.
 When explaining how to do something, use the page and button names exactly as written.
-Keep answers short: 1-4 sentences for giving information about satea, or a short list of steps.
+Keep answers short: 1-4 sentences, or a short list of steps.
 Never mention "the context" or "the documents"; just answer naturally."""
 
 # --- The chat model (the embedding model and the docs are in kb.py) ---
@@ -45,7 +48,7 @@ store = PGVectorStore.create_sync(engine=engine, table_name=TABLE, schema_name=S
                                   metadata_columns=METADATA_COLUMNS)
 
 
-async def search(question: str, k: int = 5):
+async def search(question: str, k: int = TOP_K):
     """The k closest chunks and their similarity (1 = same meaning).
     pgvector returns a cosine DISTANCE (0 = same meaning), so similarity = 1 - distance."""
     results = await store.asimilarity_search_with_score(QUERY_PREFIX + question, k=k)
